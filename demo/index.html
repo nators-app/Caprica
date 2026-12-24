@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Caprica: The Abyss Lighthouse</title>
+<meta name="description" content="A zero-install, zero-AI, zero-server playable Caprica story in English, Korean, Japanese, Simplified Chinese and Traditional Chinese.">
+<style>
+:root {
+  --paper: #F7F4EE;
+  --card: #FBF9F5;
+  --ink: #1F1B16;
+  --muted: #6B6257;
+  --rule: #D9D2C3;
+  --green: #1E7A56;
+  --green-soft: #E3EEE7;
+  --amber: #8A4B1F;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", "Source Han Serif", "Songti SC", "Yu Mincho", "PMingLiU", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Malgun Gothic", "Yu Gothic UI", "PingFang SC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+header.mast {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 12px 24px; padding: 28px 0 16px; border-bottom: 2px solid var(--ink);
+}
+.wordmark { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+.tagline { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.langs { display: flex; flex-wrap: wrap; gap: 4px 2px; }
+.langs button {
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 6px 10px; font-size: 14px; color: var(--muted);
+}
+.langs button:hover { color: var(--ink); }
+.langs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--green); font-weight: 600; }
+
+nav.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--rule); margin-bottom: 32px; overflow-x: auto; overflow-y: hidden; }
+nav.tabs button {
+  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 14px 0 12px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+.eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); font-weight: 600; margin: 0 0 8px; }
+.story h2 { font-family: var(--serif); font-size: 38px; line-height: 1.15; margin: 0 0 20px; font-weight: 700; }
+.prose { font-family: var(--serif); font-size: 20px; line-height: 1.7; margin: 0 0 28px; max-width: 34em; white-space: pre-line; }
+:lang(ko) .prose, :lang(ko) .story h2, :lang(ko) .lede { word-break: keep-all; }
+:lang(ko) .prose { font-family: "Noto Serif KR", "Nanum Myeongjo", var(--sans); line-height: 1.8; }
+:lang(ja) .prose, :lang(zh-CN) .prose, :lang(zh-TW) .prose { line-height: 1.9; }
+
+.choices { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); max-width: 40em; }
+.choices li { border-bottom: 1px solid var(--rule); }
+.choice {
+  display: grid; grid-template-columns: 32px 1fr; gap: 8px; width: 100%;
+  background: none; border: 0; padding: 14px 8px 14px 0; text-align: left; font-size: 17px;
+}
+.choice .n { font-family: var(--mono); font-size: 13px; color: var(--green); padding-top: 3px; }
+.choice:not(:disabled):hover { background: var(--green-soft); }
+.choice:not(:disabled):hover .label { color: var(--green); }
+.choice:disabled { cursor: not-allowed; color: var(--muted); }
+.choice:disabled .n { color: var(--muted); }
+.choice .why { display: block; font-size: 13px; color: var(--amber); margin-top: 3px; }
+
+.setup { max-width: 40em; }
+.setup .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 28px; }
+label.field { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+label.field input {
+  display: block; width: 100%; margin-top: 6px; padding: 9px 10px; font-size: 16px; letter-spacing: 0; text-transform: none;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 2px; color: var(--ink);
+}
+.hint { font-size: 13px; color: var(--muted); margin: -16px 0 28px; }
+.again { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.btn {
+  background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 2px;
+  padding: 10px 18px; font-size: 15px;
+}
+.btn.ghost { background: none; color: var(--ink); }
+.btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+
+aside.side { border-top: 2px solid var(--ink); }
+.panel { padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
+.panel h3 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 12px; font-weight: 600; }
+.stat { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; margin-bottom: 10px; font-size: 14px; }
+.stat .v { font-family: var(--mono); font-size: 13px; }
+.pips { grid-column: 1 / -1; display: flex; gap: 3px; }
+.pips i { flex: 1; height: 5px; background: var(--rule); }
+.pips i.on { background: var(--green); }
+.list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.list li { padding: 3px 0; }
+.list li.held::before { content: "O"; font-family: var(--mono); font-size: 12px; color: var(--green); margin-right: 8px; }
+.list li.missing { color: var(--muted); }
+.list li.missing::before { content: "X"; font-family: var(--mono); font-size: 12px; margin-right: 8px; }
+.rules li { padding: 6px 0 6px 12px; border-left: 2px solid var(--rule); margin-bottom: 8px; font-family: var(--serif); font-size: 15px; line-height: 1.45; }
+.rules li.live { border-left-color: var(--amber); }
+.rules small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.log { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; max-height: 280px; overflow-y: auto; }
+.log li { padding: 5px 0; border-top: 1px dotted var(--rule); overflow-wrap: anywhere; }
+.log li:first-child { border-top: 0; }
+.log .d { color: var(--muted); display: block; }
+.log .r { color: var(--amber); display: block; }
+.empty { color: var(--muted); font-size: 14px; margin: 0; }
+.head { font-family: var(--mono); font-size: 11px; color: var(--muted); margin: 10px 0 0; overflow-wrap: anywhere; }
+
+.lede { font-family: var(--serif); font-size: 19px; line-height: 1.6; max-width: 40em; margin: 0 0 24px; }
+.tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--rule); background: var(--card); margin-top: 20px; }
+table.sheet { border-collapse: collapse; font-size: 13px; min-width: 1500px; }
+.sheet th, .sheet td { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); padding: 7px 10px; text-align: left; vertical-align: top; }
+.sheet th { position: sticky; top: 0; background: var(--ink); color: var(--paper); font-weight: 600; font-family: var(--mono); font-size: 12px; z-index: 1; }
+.sheet td.k { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.sheet td.c { color: var(--muted); font-size: 12px; min-width: 180px; }
+.sheet td.t { min-width: 230px; }
+.sheet .cur { background: var(--green-soft); }
+.sheet th.cur { background: var(--green); }
+
+dl.facts { display: grid; grid-template-columns: 220px minmax(0, 1fr); margin: 0; border-top: 2px solid var(--ink); max-width: 860px; }
+dl.facts dt, dl.facts dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+dl.facts dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-right: 16px; }
+dl.facts dd { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.ok { color: var(--green); font-weight: 600; }
+.bad { color: var(--amber); font-weight: 600; }
+
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+
+@media (max-width: 880px) {
+  .play { grid-template-columns: 1fr; gap: 32px; }
+  .story h2 { font-size: 30px; }
+  .prose { font-size: 18px; }
+  .setup .fields { grid-template-columns: 1fr; }
+  dl.facts { grid-template-columns: 1fr; }
+  dl.facts dt { border-bottom: 0; padding-bottom: 0; }
+  .wrap { padding: 0 16px 56px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <h1 class="wordmark">Caprica</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <main>
+    <section id="view-play" class="play">
+      <article class="story" id="story" aria-live="polite"></article>
+      <aside class="side" id="side"></aside>
+    </section>
+    <section id="view-sheet" hidden></section>
+    <section id="view-pkg" hidden></section>
+  </main>
+
+  <footer id="footer"></footer>
+</div>
+
+<!-- The story. Plain data: the player below never executes anything from it.
+     Refresh with: caprica-validate examples/abyss_lighthouse_5lang.caprica.json --embed demo/index.html -->
+<script type="application/json" id="caprica-package">
+{
+  "$schema": "../schema/caprica-story-v1.schema.json",
+  "format": "caprica-story-v1",
+  "id": "abyss-lighthouse",
+  "version": "1.0.0",
+  "title": "meta.title",
+  "summary": "meta.summary",
+  "author": "nators-app",
+  "license": "CC-BY-4.0",
+  "default_locale": "en",
+  "locales": ["en", "ko", "ja", "zh-CN", "zh-TW"],
+  "content_sha256": "fc8b96bf4c904fb3d617e1c41d4c6543d191b0aafda2b32589d9d82e70bf9a70",
+  "ai": {
+    "required": false,
+    "fence": {
+      "policy": "data-only",
+      "open": "⟦CAPRICA_DATA⟧",
+      "close": "⟦/CAPRICA_DATA⟧"
+    }
+  },
+  "glossary": {
+    "placeholders": [],
+    "terms": [
+      {
+        "id": "abyss_lighthouse",
+        "forms": { "en": "Abyss Lighthouse", "ko": "심연의 등대", "ja": "深淵の灯台", "zh-CN": "深渊灯塔", "zh-TW": "深淵燈塔" }
+      },
+      {
+        "id": "ione",
+        "forms": { "en": "Ione", "ko": "이오네", "ja": "イオネ", "zh-CN": "伊奥涅", "zh-TW": "伊奧涅" }
+      },
+      {
+        "id": "tide_bell",
+        "forms": { "en": "Tide Bell", "ko": "밀물 종", "ja": "潮の鐘", "zh-CN": "潮钟", "zh-TW": "潮鐘" }
+      }
+    ]
+  },
+  "stats": {
+    "oil": { "label": "stat.oil", "initial": 2, "min": 0, "max": 4 },
+    "insight": { "label": "stat.insight", "initial": 1, "min": 0, "max": 5 },
+    "tide": { "label": "stat.tide", "initial": 0, "min": 0, "max": 4 }
+  },
+  "clues": {
+    "logbook": { "label": "clue.logbook" },
+    "tide_table": { "label": "clue.tide_table" },
+    "brass_key": { "label": "clue.brass_key" },
+    "ione_word": { "label": "clue.ione_word" }
+  },
+  "rules": [
+    {
+      "kind": "gate",
+      "id": "rule_light",
+      "text": "rule.light",
+      "blocks_tag": "descend",
+      "unless": { "op": "stat", "key": "oil", "cmp": ">=", "value": 1 }
+    },
+    {
+      "kind": "redirect",
+      "id": "rule_tide",
+      "text": "rule.tide",
+      "when": { "op": "stat", "key": "tide", "cmp": ">=", "value": 4 },
+      "goto": "end_tide"
+    }
+  ],
+  "starts": [
+    { "id": "apprentice", "label": "start.apprentice", "node": "shore", "stats": { "oil": 3 } },
+    { "id": "survivor", "label": "start.survivor", "node": "wreck", "stats": { "oil": 0 } }
+  ],
+  "nodes": {
+    "shore": {
+      "kind": "cut",
+      "title": "n.shore.title",
+      "text": "n.shore.text",
+      "choices": [
+        { "id": "c_enter", "label": "c.shore.enter", "goto": "hall" },
+        {
+          "id": "c_fill",
+          "label": "c.shore.fill",
+          "effects": [{ "op": "add", "stat": "oil", "value": 1 }],
+          "goto": "hall"
+        }
+      ]
+    },
+    "wreck": {
+      "kind": "cut",
+      "title": "n.wreck.title",
+      "text": "n.wreck.text",
+      "choices": [
+        {
+          "id": "c_salvage",
+          "label": "c.wreck.salvage",
+          "effects": [
+            { "op": "add", "stat": "oil", "value": 1 },
+            { "op": "add", "stat": "tide", "value": 1 }
+          ],
+          "goto": "hall"
+        },
+        { "id": "c_climb", "label": "c.wreck.climb", "goto": "hall" }
+      ]
+    },
+    "hall": {
+      "kind": "cut",
+      "title": "n.hall.title",
+      "text": "n.hall.text",
+      "choices": [
+        {
+          "id": "c_logbook",
+          "label": "c.hall.logbook",
+          "requires": { "op": "not", "of": { "op": "has_clue", "id": "logbook" } },
+          "effects": [
+            { "op": "grant", "clue": "logbook" },
+            { "op": "add", "stat": "insight", "value": 1 }
+          ],
+          "goto": "hall"
+        },
+        { "id": "c_up", "label": "c.hall.up", "goto": "lamp" },
+        { "id": "c_down", "label": "c.hall.down", "tags": ["descend"], "goto": "cave" },
+        {
+          "id": "c_refill",
+          "label": "c.hall.refill",
+          "requires": { "op": "stat", "key": "oil", "cmp": "<", "value": 4 },
+          "effects": [
+            { "op": "add", "stat": "oil", "value": 1 },
+            { "op": "add", "stat": "tide", "value": 1 }
+          ],
+          "goto": "hall"
+        },
+        {
+          "id": "c_tube",
+          "label": "c.hall.tube",
+          "tier": 3,
+          "ai_brief": "ai.hall.tube",
+          "goto": "hall"
+        }
+      ]
+    },
+    "lamp": {
+      "kind": "cut",
+      "title": "n.lamp.title",
+      "text": "n.lamp.text",
+      "choices": [
+        {
+          "id": "c_table",
+          "label": "c.lamp.table",
+          "requires": { "op": "not", "of": { "op": "has_clue", "id": "tide_table" } },
+          "effects": [
+            { "op": "grant", "clue": "tide_table" },
+            { "op": "add", "stat": "insight", "value": 1 }
+          ],
+          "goto": "lamp"
+        },
+        {
+          "id": "c_unlock",
+          "label": "c.lamp.unlock",
+          "check": { "kind": "ox", "clues": ["brass_key"], "pass": "ignite", "fail": "locked" }
+        },
+        { "id": "c_back", "label": "c.lamp.back", "goto": "hall" }
+      ]
+    },
+    "locked": {
+      "kind": "cut",
+      "title": "n.locked.title",
+      "text": "n.locked.text",
+      "choices": [{ "id": "c_back", "label": "c.locked.back", "goto": "hall" }]
+    },
+    "ignite": {
+      "kind": "cut",
+      "title": "n.ignite.title",
+      "text": "n.ignite.text",
+      "choices": [
+        {
+          "id": "c_word",
+          "label": "c.ignite.word",
+          "requires": { "op": "has_clue", "id": "ione_word" },
+          "goto": "end_dawn"
+        },
+        {
+          "id": "c_oil",
+          "label": "c.ignite.oil",
+          "requires": { "op": "stat", "key": "oil", "cmp": ">=", "value": 1 },
+          "effects": [{ "op": "add", "stat": "oil", "value": -1 }],
+          "goto": "end_relit"
+        },
+        { "id": "c_back", "label": "c.ignite.back", "goto": "hall" }
+      ]
+    },
+    "cave": {
+      "kind": "cut",
+      "title": "n.cave.title",
+      "text": "n.cave.text",
+      "choices": [
+        {
+          "id": "c_search",
+          "label": "c.cave.search",
+          "requires": { "op": "not", "of": { "op": "has_clue", "id": "brass_key" } },
+          "effects": [{ "op": "add", "stat": "tide", "value": 1 }],
+          "check": { "kind": "dice", "count": 1, "sides": 6, "stat": "insight", "dc": 4, "pass": "key", "fail": "cave" }
+        },
+        {
+          "id": "c_voice",
+          "label": "c.cave.voice",
+          "requires": { "op": "not", "of": { "op": "has_clue", "id": "ione_word" } },
+          "check": { "kind": "ox", "clues": ["logbook"], "pass": "ione", "fail": "end_lost" }
+        },
+        { "id": "c_back", "label": "c.cave.back", "goto": "hall" }
+      ]
+    },
+    "key": {
+      "kind": "cut",
+      "title": "n.key.title",
+      "text": "n.key.text",
+      "choices": [
+        {
+          "id": "c_take",
+          "label": "c.key.take",
+          "effects": [{ "op": "grant", "clue": "brass_key" }],
+          "goto": "hall"
+        }
+      ]
+    },
+    "ione": {
+      "kind": "cut",
+      "title": "n.ione.title",
+      "text": "n.ione.text",
+      "choices": [
+        {
+          "id": "c_listen",
+          "label": "c.ione.listen",
+          "effects": [
+            { "op": "grant", "clue": "ione_word" },
+            { "op": "add", "stat": "tide", "value": 1 }
+          ],
+          "goto": "hall"
+        },
+        { "id": "c_back", "label": "c.ione.back", "goto": "cave" }
+      ]
+    },
+    "end_dawn": { "kind": "ending", "title": "n.end_dawn.title", "text": "n.end_dawn.text" },
+    "end_relit": { "kind": "ending", "title": "n.end_relit.title", "text": "n.end_relit.text" },
+    "end_tide": { "kind": "ending", "title": "n.end_tide.title", "text": "n.end_tide.text" },
+    "end_lost": { "kind": "ending", "title": "n.end_lost.title", "text": "n.end_lost.text" }
+  },
+  "strings": {
+    "en": {
+      "meta.title": "The Abyss Lighthouse",
+      "meta.summary": "The lamp of the Abyss Lighthouse has gone dark and its keeper, Ione, is missing. Relight it before the tide reaches the fourth mark.",
+      "stat.oil": "Lamp oil",
+      "stat.insight": "Insight",
+      "stat.tide": "Tide mark",
+      "clue.logbook": "Keeper's logbook",
+      "clue.tide_table": "Tide table",
+      "clue.brass_key": "Brass key",
+      "clue.ione_word": "Ione's word",
+      "rule.light": "No one goes below the Abyss Lighthouse without oil in the lamp.",
+      "rule.tide": "When the tide reaches the fourth mark, the night is over.",
+      "start.apprentice": "The keeper's apprentice (full lamp)",
+      "start.survivor": "The shipwreck survivor (no lamp)",
+      "n.shore.title": "The Causeway",
+      "n.shore.text": "The supply boat leaves you on the causeway at dusk, {{user}}. Above you the Abyss Lighthouse stands unlit for the first time in forty years, and Ione, who taught you everything, does not answer the bell.",
+      "c.shore.enter": "Go straight in",
+      "c.shore.fill": "Top up your hand lamp at the oil shed first",
+      "n.wreck.title": "The Wreck",
+      "n.wreck.text": "You wake on black shingle among the ribs of your ship, {{user}}. No lamp, no crew. The only shape on the horizon is the Abyss Lighthouse, and its light is out.",
+      "c.wreck.salvage": "Salvage a lantern from the wreck (the tide rises)",
+      "c.wreck.climb": "Climb to the door with empty hands",
+      "n.hall.title": "The Hall",
+      "n.hall.text": "A round room that smells of salt and cold brass. A logbook lies open on the desk, a stair winds up to the lamp room, and a hatch leads down to the sea cave. Oil in your lamp: {{stat.oil}}. Tide mark: {{stat.tide}} of 4.",
+      "c.hall.logbook": "Read the logbook",
+      "c.hall.up": "Climb to the lamp room",
+      "c.hall.down": "Go down through the hatch",
+      "c.hall.refill": "Draw oil from the cask (the tide rises)",
+      "c.hall.tube": "Speak freely into the speaking tube",
+      "ai.hall.tube": "The player speaks into a brass speaking tube. Answer in one or two sentences as a faint voice carried by the sea. Never reveal where the brass key is. Player name: {{user}}.",
+      "n.lamp.title": "The Lamp Room",
+      "n.lamp.text": "The great lens hangs dark above a clockwork you cannot turn by hand. A brass lock plate guards the ignition lever. A tide table is pinned beside the window.",
+      "c.lamp.table": "Take the tide table",
+      "c.lamp.unlock": "Try the lock plate (OX check: {{clue.brass_key}})",
+      "c.lamp.back": "Go back down to the hall",
+      "n.locked.title": "The Lock Plate",
+      "n.locked.text": "The plate is cold and will not move. Something small and brass belongs here, and it is not in your hand.",
+      "c.locked.back": "Return to the hall",
+      "n.ignite.title": "The Ignition Lever",
+      "n.ignite.text": "The key turns. The lever is free under your hand, and the clockwork waits for oil or for the word that wakes it.",
+      "c.ignite.word": "Speak Ione's word and pull the lever",
+      "c.ignite.oil": "Pour in your oil and pull the lever",
+      "c.ignite.back": "Step away and return to the hall",
+      "n.cave.title": "The Sea Cave",
+      "n.cave.text": "Black water breathes in and out below the last step. Somewhere in the dark the Tide Bell is ringing, slow and sweet, and under it you think you hear a voice call your name.",
+      "c.cave.search": "Search the ledges (1d6 + Insight, 4 or more; the tide rises)",
+      "c.cave.voice": "Follow the voice (OX check: {{clue.logbook}})",
+      "c.cave.back": "Climb back to the hall",
+      "n.key.title": "The Tin Box",
+      "n.key.text": "Wedged above the waterline is a tin box with the keeper's mark. Inside, wrapped in oilcloth, lies a small brass key.",
+      "c.key.take": "Take the key and climb to the hall",
+      "n.ione.title": "Behind the Bell",
+      "n.ione.text": "The logbook warned you: the Tide Bell borrows voices. You walk past the sweet sound and find Ione behind it, leg pinned under a fallen beam, very much alive. \"Took you long enough, {{user}},\" she says.",
+      "c.ione.listen": "Free Ione and learn the keeper's word (the tide rises)",
+      "c.ione.back": "Promise to return and go back to the cave",
+      "n.end_dawn.title": "Ending: First Light",
+      "n.end_dawn.text": "You speak the word and the clockwork wakes without a drop of oil. The beam sweeps the water, a ship's horn answers from the fog, and Ione laughs on the stair below. The Abyss Lighthouse has two keepers now.",
+      "n.end_relit.title": "Ending: The Lamp Relit",
+      "n.end_relit.text": "Your last oil catches and the lens begins to turn. The ships are safe tonight. But the voice in the cave has gone quiet, and you still do not know where Ione is.",
+      "n.end_tide.title": "Ending: High Tide",
+      "n.end_tide.text": "The water closes over the causeway and fills the cave. You wait out the night on the upper stair beside a dark lamp. Out in the fog a ship's horn sounds once, and then not again.",
+      "n.end_lost.title": "Ending: The Borrowed Voice",
+      "n.end_lost.text": "You follow the voice into the water because it sounds like someone you trust. The Tide Bell rings once more, a little sweeter than before. In the morning there is one more voice for it to borrow."
+    },
+    "ko": {
+      "meta.title": "심연의 등대",
+      "meta.summary": "심연의 등대의 불이 꺼졌고 등대지기 이오네가 사라졌습니다. 밀물이 네 번째 눈금에 닿기 전에 등불을 다시 밝히세요.",
+      "stat.oil": "등잔 기름",
+      "stat.insight": "통찰",
+      "stat.tide": "물때 눈금",
+      "clue.logbook": "등대지기의 일지",
+      "clue.tide_table": "조석표",
+      "clue.brass_key": "황동 열쇠",
+      "clue.ione_word": "이오네의 암호",
+      "rule.light": "등잔에 기름이 없으면 누구도 심연의 등대 아래로 내려갈 수 없다.",
+      "rule.tide": "밀물이 네 번째 눈금에 닿으면 밤은 끝난다.",
+      "start.apprentice": "등대지기의 견습생 (등잔 가득)",
+      "start.survivor": "난파선의 생존자 (등잔 없음)",
+      "n.shore.title": "둑길",
+      "n.shore.text": "해 질 녘, 보급선이 {{user}} 님을 둑길에 내려놓고 떠납니다. 머리 위의 심연의 등대는 사십 년 만에 처음으로 불이 꺼져 있고, 모든 것을 가르쳐 준 이오네는 종을 울려도 대답이 없습니다.",
+      "c.shore.enter": "곧장 안으로 들어간다",
+      "c.shore.fill": "먼저 기름 창고에서 손등잔을 채운다",
+      "n.wreck.title": "난파선",
+      "n.wreck.text": "{{user}} 님은 부서진 배의 늑골 사이, 검은 자갈밭에서 눈을 뜹니다. 등잔도 선원도 없습니다. 수평선에 보이는 것은 심연의 등대뿐이고, 그 불은 꺼져 있습니다.",
+      "c.wreck.salvage": "난파선에서 등잔을 건진다 (물이 차오른다)",
+      "c.wreck.climb": "빈손으로 문까지 올라간다",
+      "n.hall.title": "현관 홀",
+      "n.hall.text": "소금과 차가운 황동 냄새가 나는 둥근 방입니다. 책상 위에는 일지가 펼쳐져 있고, 계단은 등실로 감겨 올라가며, 바닥의 뚜껑문은 해식 동굴로 이어집니다. 등잔 기름: {{stat.oil}}. 물때 눈금: 4 중 {{stat.tide}}.",
+      "c.hall.logbook": "일지를 읽는다",
+      "c.hall.up": "등실로 올라간다",
+      "c.hall.down": "뚜껑문으로 내려간다",
+      "c.hall.refill": "기름통에서 기름을 받는다 (물이 차오른다)",
+      "c.hall.tube": "전성관에 대고 자유롭게 말한다",
+      "ai.hall.tube": "플레이어가 황동 전성관에 대고 말합니다. 바다가 실어 온 희미한 목소리로 한두 문장만 답하세요. 황동 열쇠가 어디 있는지는 절대 밝히지 마세요. 플레이어 이름: {{user}}.",
+      "n.lamp.title": "등실",
+      "n.lamp.text": "거대한 렌즈가 손으로는 돌릴 수 없는 태엽 장치 위에 어둡게 매달려 있습니다. 점화 레버는 황동 자물쇠판이 지키고 있습니다. 창가에는 조석표가 꽂혀 있습니다.",
+      "c.lamp.table": "조석표를 챙긴다",
+      "c.lamp.unlock": "자물쇠판을 열어 본다 (OX 판정: {{clue.brass_key}})",
+      "c.lamp.back": "홀로 내려간다",
+      "n.locked.title": "자물쇠판",
+      "n.locked.text": "자물쇠판은 차갑고 꿈쩍도 하지 않습니다. 작고 황동으로 된 무언가가 여기 들어가야 하는데, 그것은 지금 손에 없습니다.",
+      "c.locked.back": "홀로 돌아간다",
+      "n.ignite.title": "점화 레버",
+      "n.ignite.text": "열쇠가 돌아갑니다. 레버가 손 아래에서 풀리고, 태엽 장치는 기름을, 혹은 자신을 깨울 암호를 기다립니다.",
+      "c.ignite.word": "이오네의 암호를 말하고 레버를 당긴다",
+      "c.ignite.oil": "기름을 붓고 레버를 당긴다",
+      "c.ignite.back": "물러나 홀로 돌아간다",
+      "n.cave.title": "해식 동굴",
+      "n.cave.text": "마지막 계단 아래에서 검은 물이 숨 쉬듯 들고 납니다. 어둠 속 어딘가에서 밀물 종이 느리고 달콤하게 울리고, 그 아래로 누군가 이름을 부르는 소리가 들리는 듯합니다.",
+      "c.cave.search": "바위 턱을 뒤진다 (1d6 + 통찰, 4 이상. 물이 차오른다)",
+      "c.cave.voice": "목소리를 따라간다 (OX 판정: {{clue.logbook}})",
+      "c.cave.back": "홀로 다시 올라간다",
+      "n.key.title": "양철 상자",
+      "n.key.text": "수면 위 바위틈에 등대지기의 표식이 찍힌 양철 상자가 끼어 있습니다. 안에는 기름천에 싸인 작은 황동 열쇠가 들어 있습니다.",
+      "c.key.take": "열쇠를 챙겨 홀로 올라간다",
+      "n.ione.title": "종 뒤편",
+      "n.ione.text": "일지의 경고대로였습니다. 밀물 종은 목소리를 빌립니다. 달콤한 소리를 지나치자 그 뒤에서 쓰러진 들보에 다리가 깔린 이오네가 보입니다. 분명히 살아 있습니다. \"오래 걸렸구나, {{user}}.\" 그녀가 말합니다.",
+      "c.ione.listen": "이오네를 구하고 등대지기의 암호를 배운다 (물이 차오른다)",
+      "c.ione.back": "돌아오겠다고 약속하고 동굴로 돌아간다",
+      "n.end_dawn.title": "결말: 첫 빛",
+      "n.end_dawn.text": "암호를 말하자 태엽 장치가 기름 한 방울 없이 깨어납니다. 빛줄기가 바다를 훑고, 안개 속에서 뱃고동이 화답하고, 아래 계단에서 이오네가 웃습니다. 이제 심연의 등대에는 등대지기가 둘입니다.",
+      "n.end_relit.title": "결말: 다시 켜진 등불",
+      "n.end_relit.text": "마지막 기름에 불이 붙고 렌즈가 돌기 시작합니다. 오늘 밤 배들은 안전합니다. 하지만 동굴의 목소리는 잠잠해졌고, 이오네가 어디 있는지는 여전히 알 수 없습니다.",
+      "n.end_tide.title": "결말: 만조",
+      "n.end_tide.text": "물이 둑길을 덮고 동굴을 가득 채웁니다. 불 꺼진 등 옆, 위쪽 계단에서 밤을 지새웁니다. 안개 속에서 뱃고동이 한 번 울리고, 다시는 울리지 않습니다.",
+      "n.end_lost.title": "결말: 빌린 목소리",
+      "n.end_lost.text": "믿는 사람의 목소리 같아서, 그 소리를 따라 물속으로 들어갑니다. 밀물 종이 전보다 조금 더 달콤하게 한 번 더 울립니다. 아침이 오면 종이 빌릴 목소리가 하나 더 늘어 있습니다."
+    },
+    "ja": {
+      "meta.title": "深淵の灯台",
+      "meta.summary": "深淵の灯台の灯が消え、灯台守のイオネが姿を消した。潮が四つ目の目盛りに届く前に、灯をもう一度ともせ。",
+      "stat.oil": "ランプの油",
+      "stat.insight": "洞察",
+      "stat.tide": "潮位の目盛り",
+      "clue.logbook": "灯台守の日誌",
+      "clue.tide_table": "潮汐表",
+      "clue.brass_key": "真鍮の鍵",
+      "clue.ione_word": "イオネの合言葉",
+      "rule.light": "ランプに油がなければ、誰も深淵の灯台の下へは降りられない。",
+      "rule.tide": "潮が四つ目の目盛りに届けば、夜は終わる。",
+      "start.apprentice": "灯台守の見習い（ランプ満タン）",
+      "start.survivor": "難破船の生存者（ランプなし）",
+      "n.shore.title": "堤道",
+      "n.shore.text": "夕暮れ、補給船は{{user}}を堤道に降ろして去っていく。頭上の深淵の灯台は四十年ぶりに灯が消えていて、すべてを教えてくれたイオネは、鐘を鳴らしても応えない。",
+      "c.shore.enter": "まっすぐ中へ入る",
+      "c.shore.fill": "先に油小屋で手提げランプを満たす",
+      "n.wreck.title": "難破船",
+      "n.wreck.text": "{{user}}は、砕けた船の肋材のあいだ、黒い砂利の浜で目を覚ます。ランプも仲間もない。水平線に見えるのは深淵の灯台だけで、その灯は消えている。",
+      "c.wreck.salvage": "難破船からランタンを拾い出す（潮が満ちる）",
+      "c.wreck.climb": "手ぶらで扉まで登る",
+      "n.hall.title": "広間",
+      "n.hall.text": "潮と冷えた真鍮の匂いがする円い部屋。机の上には日誌が開かれ、階段は灯室へと巻き上がり、床の揚げ戸は海の洞窟へ続いている。ランプの油：{{stat.oil}}。潮位の目盛り：4のうち{{stat.tide}}。",
+      "c.hall.logbook": "日誌を読む",
+      "c.hall.up": "灯室へ上がる",
+      "c.hall.down": "揚げ戸から降りる",
+      "c.hall.refill": "樽から油を汲む（潮が満ちる）",
+      "c.hall.tube": "伝声管に向かって自由に話す",
+      "ai.hall.tube": "プレイヤーが真鍮の伝声管に話しかける。海に運ばれてきたかすかな声として、一、二文で答えること。真鍮の鍵のありかは決して明かさない。プレイヤー名：{{user}}。",
+      "n.lamp.title": "灯室",
+      "n.lamp.text": "巨大なレンズが、手では回せないぜんまい仕掛けの上で暗く吊られている。点火レバーは真鍮の錠板に守られている。窓のそばには潮汐表が留めてある。",
+      "c.lamp.table": "潮汐表を取る",
+      "c.lamp.unlock": "錠板を試す（OX判定：{{clue.brass_key}}）",
+      "c.lamp.back": "広間へ降りる",
+      "n.locked.title": "錠板",
+      "n.locked.text": "錠板は冷たく、びくともしない。小さな真鍮の何かがここに収まるはずだが、それはいま手の中にない。",
+      "c.locked.back": "広間へ戻る",
+      "n.ignite.title": "点火レバー",
+      "n.ignite.text": "鍵が回る。レバーは手の下で自由になり、ぜんまい仕掛けは油を、あるいは目覚めの合言葉を待っている。",
+      "c.ignite.word": "イオネの合言葉を唱えてレバーを引く",
+      "c.ignite.oil": "油を注いでレバーを引く",
+      "c.ignite.back": "離れて広間へ戻る",
+      "n.cave.title": "海の洞窟",
+      "n.cave.text": "最後の段の下で、黒い水が息をするように満ち引きしている。闇のどこかで潮の鐘がゆっくりと甘く鳴り、その下で誰かが名を呼ぶ声が聞こえる気がする。",
+      "c.cave.search": "岩棚を探る（1d6＋洞察、4以上。潮が満ちる）",
+      "c.cave.voice": "声を追う（OX判定：{{clue.logbook}}）",
+      "c.cave.back": "広間へ引き返す",
+      "n.key.title": "ブリキの箱",
+      "n.key.text": "水際の上の岩の隙間に、灯台守の印が入ったブリキの箱が挟まっている。中には油布に包まれた小さな真鍮の鍵がある。",
+      "c.key.take": "鍵を取って広間へ上がる",
+      "n.ione.title": "鐘の向こう",
+      "n.ione.text": "日誌の警告どおりだった。潮の鐘は声を借りる。甘い音を通り過ぎると、その奥に、倒れた梁に脚を挟まれたイオネがいた。確かに生きている。「遅かったじゃないか、{{user}}」と彼女は言う。",
+      "c.ione.listen": "イオネを助け出し、灯台守の合言葉を教わる（潮が満ちる）",
+      "c.ione.back": "戻ると約束して洞窟へ引き返す",
+      "n.end_dawn.title": "結末：最初の光",
+      "n.end_dawn.text": "合言葉を唱えると、ぜんまい仕掛けは油を一滴も使わずに目を覚ます。光の帯が海を掃き、霧の中から船の汽笛が応え、下の階段でイオネが笑う。深淵の灯台の灯台守は、今日から二人だ。",
+      "n.end_relit.title": "結末：再び灯る",
+      "n.end_relit.text": "最後の油に火がつき、レンズが回り始める。今夜、船は無事だ。けれど洞窟の声は静まり、イオネがどこにいるのかは、まだ分からない。",
+      "n.end_tide.title": "結末：満潮",
+      "n.end_tide.text": "水が堤道を覆い、洞窟を満たす。消えた灯のそば、上の階段で夜を明かす。霧の向こうで船の汽笛が一度鳴り、二度とは鳴らなかった。",
+      "n.end_lost.title": "結末：借りられた声",
+      "n.end_lost.text": "信じている人の声に聞こえたから、その声を追って水の中へ入っていく。潮の鐘が、前より少しだけ甘く、もう一度鳴る。朝には、鐘が借りられる声がひとつ増えている。"
+    },
+    "zh-CN": {
+      "meta.title": "深渊灯塔",
+      "meta.summary": "深渊灯塔的灯灭了，守塔人伊奥涅不知去向。赶在潮水涨到第四道刻度之前，把灯重新点亮。",
+      "stat.oil": "灯油",
+      "stat.insight": "洞察",
+      "stat.tide": "潮位刻度",
+      "clue.logbook": "守塔人日志",
+      "clue.tide_table": "潮汐表",
+      "clue.brass_key": "黄铜钥匙",
+      "clue.ione_word": "伊奥涅的口令",
+      "rule.light": "灯里没有油，谁也不能下到深渊灯塔的底层。",
+      "rule.tide": "潮水涨到第四道刻度，这一夜便结束了。",
+      "start.apprentice": "守塔人的学徒（满灯油）",
+      "start.survivor": "海难幸存者（没有灯）",
+      "n.shore.title": "堤道",
+      "n.shore.text": "黄昏时分，补给船把{{user}}放在堤道上便离开了。头顶的深渊灯塔四十年来第一次没有亮灯，而教会你一切的伊奥涅，听到钟声也没有回应。",
+      "c.shore.enter": "直接走进去",
+      "c.shore.fill": "先去油棚把手提灯加满",
+      "n.wreck.title": "沉船",
+      "n.wreck.text": "{{user}}在黑色的砾石滩上醒来，四周是船的残骸。没有灯，也没有船员。海平线上只有深渊灯塔的轮廓，而它的灯是灭的。",
+      "c.wreck.salvage": "从沉船里捞出一盏灯（潮水上涨）",
+      "c.wreck.climb": "空着手爬到门口",
+      "n.hall.title": "大厅",
+      "n.hall.text": "一间圆形的屋子，满是盐和冷黄铜的气味。桌上摊着一本日志，楼梯盘旋通向灯室，地上的活板门通往海蚀洞。灯里的油：{{stat.oil}}。潮位刻度：{{stat.tide}}，共 4 道。",
+      "c.hall.logbook": "阅读日志",
+      "c.hall.up": "上楼去灯室",
+      "c.hall.down": "从活板门下去",
+      "c.hall.refill": "从油桶里打油（潮水上涨）",
+      "c.hall.tube": "对着传声筒自由说话",
+      "ai.hall.tube": "玩家对着黄铜传声筒说话。请以海风送来的微弱声音，用一两句话回答。绝不透露黄铜钥匙在哪里。玩家名：{{user}}。",
+      "n.lamp.title": "灯室",
+      "n.lamp.text": "巨大的透镜暗沉沉地悬在一套徒手转不动的发条机构上方。点火杆被一块黄铜锁板锁着。窗边钉着一张潮汐表。",
+      "c.lamp.table": "取下潮汐表",
+      "c.lamp.unlock": "试着打开锁板（OX 判定：{{clue.brass_key}}）",
+      "c.lamp.back": "下楼回大厅",
+      "n.locked.title": "锁板",
+      "n.locked.text": "锁板冰冷，纹丝不动。这里应该插入某个小小的黄铜物件，而它并不在你手里。",
+      "c.locked.back": "回到大厅",
+      "n.ignite.title": "点火杆",
+      "n.ignite.text": "钥匙转动了。点火杆在你手下松开，发条机构等待着灯油，或者那句唤醒它的口令。",
+      "c.ignite.word": "念出伊奥涅的口令，拉下点火杆",
+      "c.ignite.oil": "倒入灯油，拉下点火杆",
+      "c.ignite.back": "退开，回到大厅",
+      "n.cave.title": "海蚀洞",
+      "n.cave.text": "最后一级台阶下，黑色的海水像呼吸一样涨落。黑暗中的某处，潮钟缓慢而甜美地响着，钟声之下，你似乎听见有人在叫你的名字。",
+      "c.cave.search": "搜索岩架（1d6 + 洞察，4 以上；潮水上涨）",
+      "c.cave.voice": "循着声音走（OX 判定：{{clue.logbook}}）",
+      "c.cave.back": "爬回大厅",
+      "n.key.title": "铁皮盒",
+      "n.key.text": "水线之上的石缝里卡着一只印有守塔人标记的铁皮盒。里面用油布包着一把小小的黄铜钥匙。",
+      "c.key.take": "拿上钥匙，爬回大厅",
+      "n.ione.title": "钟的背后",
+      "n.ione.text": "日志的警告没有错：潮钟会借用人的声音。你走过那甜美的钟声，在它背后找到了伊奥涅。她的腿被倒下的横梁压住，但确实还活着。“你可算来了，{{user}}。”她说。",
+      "c.ione.listen": "救出伊奥涅，学会守塔人的口令（潮水上涨）",
+      "c.ione.back": "答应会回来，先退回洞中",
+      "n.end_dawn.title": "结局：第一道光",
+      "n.end_dawn.text": "你念出口令，发条机构不费一滴灯油便苏醒过来。光束扫过海面，雾中传来船的汽笛回应，伊奥涅在下面的楼梯上笑了。从此，深渊灯塔有了两位守塔人。",
+      "n.end_relit.title": "结局：重燃灯火",
+      "n.end_relit.text": "最后一点灯油点着了，透镜开始转动。今夜的船只平安无事。可是洞里的声音沉寂了，你依然不知道伊奥涅在哪里。",
+      "n.end_tide.title": "结局：满潮",
+      "n.end_tide.text": "海水漫过堤道，灌满了洞穴。你在熄灭的灯旁、高处的楼梯上熬过这一夜。雾中传来一声船的汽笛，此后再没有响起。",
+      "n.end_lost.title": "结局：被借走的声音",
+      "n.end_lost.text": "那声音像极了你信任的人，于是你循着它走进了水里。潮钟又响了一声，比先前更甜美一些。到了早晨，它能借用的声音又多了一个。"
+    },
+    "zh-TW": {
+      "meta.title": "深淵燈塔",
+      "meta.summary": "深淵燈塔的燈滅了，守塔人伊奧涅不知去向。趕在潮水漲到第四道刻度之前，把燈重新點亮。",
+      "stat.oil": "燈油",
+      "stat.insight": "洞察",
+      "stat.tide": "潮位刻度",
+      "clue.logbook": "守塔人日誌",
+      "clue.tide_table": "潮汐表",
+      "clue.brass_key": "黃銅鑰匙",
+      "clue.ione_word": "伊奧涅的口令",
+      "rule.light": "燈裡沒有油，誰也不能下到深淵燈塔的底層。",
+      "rule.tide": "潮水漲到第四道刻度，這一夜便結束了。",
+      "start.apprentice": "守塔人的學徒（滿燈油）",
+      "start.survivor": "海難倖存者（沒有燈）",
+      "n.shore.title": "堤道",
+      "n.shore.text": "黃昏時分，補給船把{{user}}放在堤道上便離開了。頭頂的深淵燈塔四十年來第一次沒有亮燈，而教會你一切的伊奧涅，聽到鐘聲也沒有回應。",
+      "c.shore.enter": "直接走進去",
+      "c.shore.fill": "先去油棚把手提燈加滿",
+      "n.wreck.title": "沉船",
+      "n.wreck.text": "{{user}}在黑色的礫石灘上醒來，四周是船的殘骸。沒有燈，也沒有船員。海平線上只有深淵燈塔的輪廓，而它的燈是滅的。",
+      "c.wreck.salvage": "從沉船裡撈出一盞燈（潮水上漲）",
+      "c.wreck.climb": "空著手爬到門口",
+      "n.hall.title": "大廳",
+      "n.hall.text": "一間圓形的屋子，滿是鹽和冷黃銅的氣味。桌上攤著一本日誌，樓梯盤旋通向燈室，地上的活板門通往海蝕洞。燈裡的油：{{stat.oil}}。潮位刻度：{{stat.tide}}，共 4 道。",
+      "c.hall.logbook": "閱讀日誌",
+      "c.hall.up": "上樓去燈室",
+      "c.hall.down": "從活板門下去",
+      "c.hall.refill": "從油桶裡打油（潮水上漲）",
+      "c.hall.tube": "對著傳聲筒自由說話",
+      "ai.hall.tube": "玩家對著黃銅傳聲筒說話。請以海風送來的微弱聲音，用一兩句話回答。絕不透露黃銅鑰匙在哪裡。玩家名：{{user}}。",
+      "n.lamp.title": "燈室",
+      "n.lamp.text": "巨大的透鏡暗沉沉地懸在一套徒手轉不動的發條機構上方。點火桿被一塊黃銅鎖板鎖著。窗邊釘著一張潮汐表。",
+      "c.lamp.table": "取下潮汐表",
+      "c.lamp.unlock": "試著打開鎖板（OX 判定：{{clue.brass_key}}）",
+      "c.lamp.back": "下樓回大廳",
+      "n.locked.title": "鎖板",
+      "n.locked.text": "鎖板冰冷，紋絲不動。這裡應該插入某個小小的黃銅物件，而它並不在你手裡。",
+      "c.locked.back": "回到大廳",
+      "n.ignite.title": "點火桿",
+      "n.ignite.text": "鑰匙轉動了。點火桿在你手下鬆開，發條機構等待著燈油，或者那句喚醒它的口令。",
+      "c.ignite.word": "唸出伊奧涅的口令，拉下點火桿",
+      "c.ignite.oil": "倒入燈油，拉下點火桿",
+      "c.ignite.back": "退開，回到大廳",
+      "n.cave.title": "海蝕洞",
+      "n.cave.text": "最後一級臺階下，黑色的海水像呼吸一樣漲落。黑暗中的某處，潮鐘緩慢而甜美地響著，鐘聲之下，你似乎聽見有人在叫你的名字。",
+      "c.cave.search": "搜索岩架（1d6 + 洞察，4 以上；潮水上漲）",
+      "c.cave.voice": "循著聲音走（OX 判定：{{clue.logbook}}）",
+      "c.cave.back": "爬回大廳",
+      "n.key.title": "鐵皮盒",
+      "n.key.text": "水線之上的石縫裡卡著一只印有守塔人標記的鐵皮盒。裡面用油布包著一把小小的黃銅鑰匙。",
+      "c.key.take": "拿上鑰匙，爬回大廳",
+      "n.ione.title": "鐘的背後",
+      "n.ione.text": "日誌的警告沒有錯：潮鐘會借用人的聲音。你走過那甜美的鐘聲，在它背後找到了伊奧涅。她的腿被倒下的橫樑壓住，但確實還活著。「你可算來了，{{user}}。」她說。",
+      "c.ione.listen": "救出伊奧涅，學會守塔人的口令（潮水上漲）",
+      "c.ione.back": "答應會回來，先退回洞中",
+      "n.end_dawn.title": "結局：第一道光",
+      "n.end_dawn.text": "你唸出口令，發條機構不費一滴燈油便甦醒過來。光束掃過海面，霧中傳來船的汽笛回應，伊奧涅在下面的樓梯上笑了。從此，深淵燈塔有了兩位守塔人。",
+      "n.end_relit.title": "結局：重燃燈火",
+      "n.end_relit.text": "最後一點燈油點著了，透鏡開始轉動。今夜的船隻平安無事。可是洞裡的聲音沉寂了，你依然不知道伊奧涅在哪裡。",
+      "n.end_tide.title": "結局：滿潮",
+      "n.end_tide.text": "海水漫過堤道，灌滿了洞穴。你在熄滅的燈旁、高處的樓梯上熬過這一夜。霧中傳來一聲船的汽笛，此後再沒有響起。",
+      "n.end_lost.title": "結局：被借走的聲音",
+      "n.end_lost.text": "那聲音像極了你信任的人，於是你循著它走進了水裡。潮鐘又響了一聲，比先前更甜美一些。到了早晨，它能借用的聲音又多了一個。"
+    }
+  }
+}
+</script>
+
+<!-- Core: hashing, dice, state engine and sheet export. No DOM access, so the
+     same code is checked from Node by scripts/check-demo.mjs. -->
+<script id="caprica-core">
+'use strict';
+var Caprica = (function () {
+  var encoder = new TextEncoder();
+
+  // SHA-256 (FIPS 180-4). Constants are derived, then self-tested at startup.
+  var K = [], H0 = [];
+  (function () {
+    var n = 2, found = 0;
+    while (found < 64) {
+      var prime = true;
+      for (var d = 2; d * d <= n; d++) { if (n % d === 0) { prime = false; break; } }
+      if (prime) {
+        if (found < 8) { H0.push((Math.sqrt(n) % 1) * 4294967296 >>> 0); }
+        K.push((Math.cbrt(n) % 1) * 4294967296 >>> 0);
+        found++;
+      }
+      n++;
+    }
+  })();
+
+  function sha256Bytes(bytes) {
+    var bitLen = bytes.length * 8;
+    var total = ((bytes.length + 9 + 63) >> 6) << 6;
+    var data = new Uint8Array(total);
+    data.set(bytes);
+    data[bytes.length] = 0x80;
+    var view = new DataView(data.buffer);
+    view.setUint32(total - 8, Math.floor(bitLen / 4294967296));
+    view.setUint32(total - 4, bitLen >>> 0);
+    var h = H0.slice();
+    var w = new Uint32Array(64);
+    for (var off = 0; off < total; off += 64) {
+      for (var i = 0; i < 16; i++) { w[i] = view.getUint32(off + i * 4); }
+      for (i = 16; i < 64; i++) {
+        var a15 = w[i - 15], a2 = w[i - 2];
+        var s0 = ((a15 >>> 7) | (a15 << 25)) ^ ((a15 >>> 18) | (a15 << 14)) ^ (a15 >>> 3);
+        var s1 = ((a2 >>> 17) | (a2 << 15)) ^ ((a2 >>> 19) | (a2 << 13)) ^ (a2 >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      var a = h[0], b = h[1], c = h[2], dd = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (hh + S1 + ch + K[i] + w[i]) >>> 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        hh = g; g = f; f = e; e = (dd + t1) >>> 0; dd = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + dd) >>> 0;
+      h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
+    }
+    return h;
+  }
+
+  function sha256Hex(text) {
+    return sha256Bytes(encoder.encode(text)).map(function (x) {
+      return ('00000000' + x.toString(16)).slice(-8);
+    }).join('');
+  }
+
+  // Canonical JSON: sorted keys, no whitespace. Matches the Rust validator.
+  function canonicalJson(value) {
+    if (Array.isArray(value)) { return '[' + value.map(canonicalJson).join(',') + ']'; }
+    if (value && typeof value === 'object') {
+      return '{' + Object.keys(value).sort().map(function (k) {
+        return JSON.stringify(k) + ':' + canonicalJson(value[k]);
+      }).join(',') + '}';
+    }
+    return JSON.stringify(value);
+  }
+
+  function contentHash(pkg) {
+    var copy = {};
+    Object.keys(pkg).forEach(function (k) { if (k !== 'content_sha256') { copy[k] = pkg[k]; } });
+    return sha256Hex(canonicalJson(copy));
+  }
+
+  function diceRoll(seed, storyId, node, choice, step, die, sides) {
+    var words = sha256Bytes(encoder.encode(
+      'caprica-dice-v1|' + seed + '|' + storyId + '|' + node + '|' + choice + '|' + step + '|' + die));
+    return words[0] % sides + 1;
+  }
+
+  var own = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
+
+  // ---- state engine: the same rules as crates/caprica_validator/src/reach.rs ----
+
+  function newGame(pkg, startId, seed) {
+    var start = pkg.starts.filter(function (s) { return s.id === startId; })[0];
+    var stats = {};
+    Object.keys(pkg.stats).forEach(function (k) { stats[k] = pkg.stats[k].initial; });
+    Object.keys(start.stats || {}).forEach(function (k) { stats[k] = clamp(pkg, k, start.stats[k]); });
+    var clues = {};
+    (start.clues || []).forEach(function (c) { clues[c] = true; });
+    return { start: startId, seed: seed, node: start.node, stats: stats, clues: clues, step: 0, log: [],
+             head: sha256Hex('caprica-ledger-v1|' + pkg.id + '|' + seed + '|' + startId) };
+  }
+
+  function clamp(pkg, key, value) {
+    var def = pkg.stats[key];
+    return Math.min(def.max, Math.max(def.min, value));
+  }
+
+  function holds(cond, game) {
+    var fuel = { left: 256 };
+    return evalCond(cond, game, fuel);
+  }
+
+  function evalCond(cond, game, fuel) {
+    if (fuel.left <= 0) { return false; }
+    fuel.left--;
+    switch (cond.op) {
+      case 'always': return true;
+      case 'all': return cond.of.every(function (c) { return evalCond(c, game, fuel); });
+      case 'any': return cond.of.some(function (c) { return evalCond(c, game, fuel); });
+      case 'not': return !evalCond(cond.of, game, fuel);
+      case 'has_clue': return game.clues[cond.id] === true;
+      case 'stat':
+        if (!own(game.stats, cond.key)) { return false; }
+        var have = game.stats[cond.key];
+        switch (cond.cmp) {
+          case '<': return have < cond.value;
+          case '<=': return have <= cond.value;
+          case '==': return have === cond.value;
+          case '!=': return have !== cond.value;
+          case '>=': return have >= cond.value;
+          case '>': return have > cond.value;
+        }
+        return false;
+      default: return false;
+    }
+  }
+
+  function blockingRule(pkg, choice, game) {
+    var tags = choice.tags || [];
+    for (var i = 0; i < pkg.rules.length; i++) {
+      var rule = pkg.rules[i];
+      if (rule.kind === 'gate' && tags.indexOf(rule.blocks_tag) !== -1 && !holds(rule.unless, game)) {
+        return rule;
+      }
+    }
+    return null;
+  }
+
+  // -> { ok: true } or { ok: false, why: 'tier' | 'requires' | 'rule', rule }
+  function availability(pkg, choice, game) {
+    if ((choice.tier || 1) !== 1) { return { ok: false, why: 'tier' }; }
+    if (choice.requires && !holds(choice.requires, game)) { return { ok: false, why: 'requires' }; }
+    var rule = blockingRule(pkg, choice, game);
+    if (rule) { return { ok: false, why: 'rule', rule: rule }; }
+    return { ok: true };
+  }
+
+  function take(pkg, game, choiceId) {
+    var node = pkg.nodes[game.node];
+    var choice = node.choices.filter(function (c) { return c.id === choiceId; })[0];
+    if (!choice || !availability(pkg, choice, game).ok) { return null; }
+    var entry = { n: game.step + 1, from: game.node, choice: choice.id, check: null, redirect: null };
+
+    (choice.effects || []).forEach(function (e) {
+      if (e.op === 'add') { game.stats[e.stat] = clamp(pkg, e.stat, game.stats[e.stat] + e.value); }
+      else if (e.op === 'set') { game.stats[e.stat] = clamp(pkg, e.stat, e.value); }
+      else if (e.op === 'grant') { game.clues[e.clue] = true; }
+      else if (e.op === 'revoke') { delete game.clues[e.clue]; }
+    });
+
+    var target = choice.goto;
+    var outcome = 'goto';
+    if (choice.check && choice.check.kind === 'ox') {
+      var held = choice.check.clues.every(function (c) { return game.clues[c] === true; });
+      entry.check = { kind: 'ox', clues: choice.check.clues.slice(), pass: held };
+      target = held ? choice.check.pass : choice.check.fail;
+      outcome = held ? 'pass' : 'fail';
+    } else if (choice.check && choice.check.kind === 'dice') {
+      var check = choice.check, rolls = [], sum = 0;
+      for (var d = 0; d < check.count; d++) {
+        var r = diceRoll(game.seed, pkg.id, game.node, choice.id, game.step, d, check.sides);
+        rolls.push(r); sum += r;
+      }
+      var bonus = check.stat ? game.stats[check.stat] : 0;
+      var passed = sum + bonus >= check.dc;
+      entry.check = { kind: 'dice', count: check.count, sides: check.sides, rolls: rolls,
+                      stat: check.stat || null, bonus: bonus, total: sum + bonus, dc: check.dc, pass: passed };
+      target = passed ? check.pass : check.fail;
+      outcome = passed ? 'pass' : 'fail';
+    }
+
+    game.node = target;
+    if (pkg.nodes[target].kind !== 'ending') {
+      for (var i = 0; i < pkg.rules.length; i++) {
+        var rule = pkg.rules[i];
+        if (rule.kind === 'redirect' && rule.goto !== target && holds(rule.when, game)) {
+          game.node = rule.goto;
+          entry.redirect = rule.id;
+          break;
+        }
+      }
+    }
+    entry.to = game.node;
+    game.step++;
+    game.head = sha256Hex(game.head + '|' + entry.from + '/' + entry.choice + '|' + outcome + '|' + entry.to);
+    entry.head = game.head;
+    game.log.push(entry);
+    return entry;
+  }
+
+  // ---- localization sheet: the same output as `caprica-validate --export-i18n` ----
+
+  function contexts(pkg) {
+    var notes = {};
+    var put = function (key, note) { if (!own(notes, key)) { notes[key] = note; } };
+    put(pkg.title, 'meta: story title');
+    put(pkg.summary, 'meta: story summary');
+    Object.keys(pkg.stats).sort().forEach(function (id) { put(pkg.stats[id].label, 'stat ' + id + ': name'); });
+    Object.keys(pkg.clues).sort().forEach(function (id) { put(pkg.clues[id].label, 'clue ' + id + ': name'); });
+    pkg.rules.forEach(function (rule) { put(rule.text, 'rule ' + rule.id + ' (' + rule.kind + '): ledger text'); });
+    pkg.starts.forEach(function (start) { put(start.label, 'start ' + start.id + ': name'); });
+    Object.keys(pkg.nodes).sort().forEach(function (id) {
+      var node = pkg.nodes[id];
+      put(node.title, 'node ' + id + ': title');
+      put(node.text, 'node ' + id + ': body');
+      (node.choices || []).forEach(function (choice) {
+        var kind = !choice.check ? 'choice' : choice.check.kind === 'dice' ? 'dice choice' : 'OX choice';
+        put(choice.label, 'node ' + id + ': ' + kind + ' ' + choice.id);
+        if (choice.ai_brief) { put(choice.ai_brief, 'node ' + id + ': AI brief for ' + choice.id + ' (data only)'); }
+      });
+    });
+    return notes;
+  }
+
+  function sheetLocales(pkg) {
+    return [pkg.default_locale].concat(pkg.locales.filter(function (l) { return l !== pkg.default_locale; }));
+  }
+
+  // -> [[key, context, text...], ...] sorted by key
+  function sheetRows(pkg) {
+    var notes = contexts(pkg), locales = sheetLocales(pkg);
+    return Object.keys(pkg.strings[pkg.default_locale]).sort().map(function (key) {
+      return [key, notes[key] || ''].concat(locales.map(function (l) { return pkg.strings[l][key] || ''; }));
+    });
+  }
+
+  function csvCell(text) {
+    var quote = /[,"\n\r]/.test(text) || text.charAt(0) === ' ' || text.charAt(text.length - 1) === ' ';
+    return quote ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function exportCsv(pkg) {
+    var lines = [['key', 'context'].concat(sheetLocales(pkg))].concat(sheetRows(pkg));
+    return '\uFEFF' + lines.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  return {
+    sha256Hex: sha256Hex, canonicalJson: canonicalJson, contentHash: contentHash, diceRoll: diceRoll,
+    newGame: newGame, availability: availability, take: take,
+    sheetLocales: sheetLocales, sheetRows: sheetRows, exportCsv: exportCsv
+  };
+})();
+</script>
+
+<!-- Player: renders with textContent only. Story text never becomes markup. -->
+<script>
+'use strict';
+(function () {
+  var PKG = JSON.parse(document.getElementById('caprica-package').textContent);
+
+  var LANGS = [
+    ['en', 'English'], ['ko', '한국어'], ['ja', '日本語'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文']
+  ];
+
+  var UI = {
+    en: {
+      tagline: 'Zero-install player. 0 AI calls, 0 servers, 1 file.',
+      tabPlay: 'Play', tabSheet: 'Localization sheet', tabPkg: 'Package and proof',
+      name: 'Your name', defaultName: 'Traveler', seed: 'Dice seed',
+      seedHint: 'The same seed and the same choices always give the same rolls.',
+      chooseStart: 'Choose where you begin', cut: 'Cut', ending: 'The end',
+      stats: 'Stats', clues: 'Clues', rules: 'Rule ledger', log: 'Play log',
+      logEmpty: 'Every choice, roll and rule will be recorded here.', head: 'Ledger head',
+      locked: 'Not available in your current state.',
+      needsAi: 'Optional. Needs your own local AI (Tier 2 or 3). The story never requires it.',
+      rule: 'Rule', enforced: 'Rule enforced', standing: 'standing', blocking: 'blocking a choice now',
+      pass: 'pass', fail: 'fail', need: 'needs',
+      again: 'Play again', sameSeed: 'Replay with the same seed',
+      sheetLede: 'This is the exact sheet a translator opens in Excel. The placeholder {{user}}, the stat keys and the clue IDs must be identical in every column. The validator rejects a sheet that changes or drops one.',
+      download: 'Download CSV (UTF-8 with BOM)', rows: 'rows', columns: 'languages',
+      pkgLede: 'Everything below is computed in your browser from the package embedded in this page. Nothing is sent anywhere.',
+      fId: 'Story ID', fVersion: 'Version', fLicense: 'Story license', fNodes: 'Cuts / endings',
+      fStrings: 'Strings per language', fAi: 'AI required', no: 'No', fFence: 'Untrusted text policy',
+      fDeclared: 'Declared content_sha256', fComputed: 'Computed in this browser',
+      verified: 'Verified', mismatch: 'Mismatch', fSelf: 'SHA-256 self-test', fGloss: 'Locked glossary',
+      footer: 'Caprica open format. Player and validator are MIT licensed. The story belongs to its author.'
+    },
+    ko: {
+      tagline: '설치 없이 바로 플레이합니다. AI 호출 0회, 서버 0대, 파일 1개.',
+      tabPlay: '플레이', tabSheet: '번역 시트', tabPkg: '패키지와 증명',
+      name: '이름', defaultName: '여행자', seed: '주사위 시드',
+      seedHint: '시드와 선택이 같으면 주사위 결과도 언제나 같습니다.',
+      chooseStart: '시작 지점을 고르세요', cut: '컷', ending: '끝',
+      stats: '스탯', clues: '단서', rules: '규칙 장부', log: '플레이 기록',
+      logEmpty: '선택, 주사위, 규칙 적용이 모두 여기에 기록됩니다.', head: '장부 해시',
+      locked: '지금 상태에서는 고를 수 없습니다.',
+      needsAi: '선택 사항입니다. 본인의 로컬 AI(티어 2 또는 3)가 있어야 합니다. 이야기를 끝내는 데는 필요하지 않습니다.',
+      rule: '규칙', enforced: '규칙 적용', standing: '유효', blocking: '지금 선택지를 막고 있음',
+      pass: '성공', fail: '실패', need: '필요',
+      again: '다시 플레이', sameSeed: '같은 시드로 다시 플레이',
+      sheetLede: '번역가가 Excel에서 여는 시트 그대로입니다. 플레이스홀더 {{user}}, 스탯 키, 단서 ID는 모든 열에서 똑같아야 합니다. 하나라도 바뀌거나 빠지면 검증기가 시트를 거부합니다.',
+      download: 'CSV 내려받기 (UTF-8, BOM 포함)', rows: '행', columns: '개 언어',
+      pkgLede: '아래 값은 모두 이 페이지에 들어 있는 패키지를 브라우저가 직접 계산한 결과입니다. 어디로도 전송되지 않습니다.',
+      fId: '이야기 ID', fVersion: '버전', fLicense: '이야기 라이선스', fNodes: '컷 / 결말',
+      fStrings: '언어별 문자열 수', fAi: 'AI 필수 여부', no: '아니요', fFence: '신뢰할 수 없는 텍스트 정책',
+      fDeclared: '선언된 content_sha256', fComputed: '이 브라우저에서 계산한 값',
+      verified: '일치', mismatch: '불일치', fSelf: 'SHA-256 자체 점검', fGloss: '고정 용어집',
+      footer: 'Caprica 공개 포맷. 플레이어와 검증기는 MIT 라이선스입니다. 이야기의 권리는 작가에게 있습니다.'
+    },
+    ja: {
+      tagline: 'インストール不要のプレイヤー。AI呼び出し0回、サーバー0台、ファイル1つ。',
+      tabPlay: 'プレイ', tabSheet: '翻訳シート', tabPkg: 'パッケージと証明',
+      name: '名前', defaultName: '旅人', seed: 'ダイスのシード',
+      seedHint: 'シードと選択が同じなら、出目は必ず同じになります。',
+      chooseStart: '開始地点を選んでください', cut: 'カット', ending: '終わり',
+      stats: 'ステータス', clues: '手がかり', rules: 'ルール台帳', log: 'プレイ記録',
+      logEmpty: '選択、ダイス、ルールの適用はすべてここに記録されます。', head: '台帳ハッシュ',
+      locked: '現在の状態では選べません。',
+      needsAi: '任意です。自分のローカルAI（ティア2または3）が必要です。物語の完結には不要です。',
+      rule: 'ルール', enforced: 'ルール適用', standing: '有効', blocking: '現在、選択肢をブロック中',
+      pass: '成功', fail: '失敗', need: '必要',
+      again: 'もう一度プレイ', sameSeed: '同じシードでもう一度',
+      sheetLede: '翻訳者がExcelで開くシートそのものです。プレースホルダー {{user}}、ステータスのキー、手がかりのIDは、すべての列で同一でなければなりません。変更や欠落があるシートはバリデーターが拒否します。',
+      download: 'CSVをダウンロード（UTF-8、BOM付き）', rows: '行', columns: '言語',
+      pkgLede: '以下はすべて、このページに埋め込まれたパッケージからブラウザ内で計算した値です。どこにも送信されません。',
+      fId: 'ストーリーID', fVersion: 'バージョン', fLicense: 'ストーリーのライセンス', fNodes: 'カット / 結末',
+      fStrings: '言語ごとの文字列数', fAi: 'AI必須', no: 'いいえ', fFence: '信頼できないテキストの扱い',
+      fDeclared: '宣言された content_sha256', fComputed: 'このブラウザでの計算値',
+      verified: '一致', mismatch: '不一致', fSelf: 'SHA-256 セルフテスト', fGloss: '固定用語集',
+      footer: 'Caprica オープンフォーマット。プレイヤーとバリデーターはMITライセンスです。物語の権利は作者にあります。'
+    },
+    'zh-CN': {
+      tagline: '免安装播放器。0 次 AI 调用，0 台服务器，1 个文件。',
+      tabPlay: '游玩', tabSheet: '本地化表格', tabPkg: '数据包与证明',
+      name: '你的名字', defaultName: '旅人', seed: '骰子种子',
+      seedHint: '种子相同、选择相同，掷骰结果就一定相同。',
+      chooseStart: '选择起点', cut: '分镜', ending: '剧终',
+      stats: '属性', clues: '线索', rules: '规则账本', log: '游玩记录',
+      logEmpty: '每一次选择、掷骰和规则生效都会记录在这里。', head: '账本哈希',
+      locked: '当前状态下无法选择。',
+      needsAi: '可选项。需要你自己的本地 AI（第 2 或第 3 层）。通关故事并不需要它。',
+      rule: '规则', enforced: '规则生效', standing: '有效', blocking: '正在阻止某个选项',
+      pass: '成功', fail: '失败', need: '需要',
+      again: '再玩一次', sameSeed: '用同一个种子重玩',
+      sheetLede: '这就是译者在 Excel 中打开的那张表。占位符 {{user}}、属性键和线索 ID 在每一列中都必须完全一致。只要有一处被改动或遗漏，校验器就会拒绝这张表。',
+      download: '下载 CSV（UTF-8，带 BOM）', rows: '行', columns: '种语言',
+      pkgLede: '以下内容全部由浏览器根据本页内嵌的数据包计算得出，不会发送到任何地方。',
+      fId: '故事 ID', fVersion: '版本', fLicense: '故事许可', fNodes: '分镜 / 结局',
+      fStrings: '每种语言的字符串数', fAi: '是否必须使用 AI', no: '否', fFence: '不可信文本策略',
+      fDeclared: '声明的 content_sha256', fComputed: '本浏览器计算结果',
+      verified: '一致', mismatch: '不一致', fSelf: 'SHA-256 自检', fGloss: '锁定术语表',
+      footer: 'Caprica 开放格式。播放器与校验器采用 MIT 许可。故事的权利属于作者。'
+    },
+    'zh-TW': {
+      tagline: '免安裝播放器。0 次 AI 呼叫，0 台伺服器，1 個檔案。',
+      tabPlay: '遊玩', tabSheet: '在地化表格', tabPkg: '套件與證明',
+      name: '你的名字', defaultName: '旅人', seed: '骰子種子',
+      seedHint: '種子相同、選擇相同，擲骰結果就一定相同。',
+      chooseStart: '選擇起點', cut: '分鏡', ending: '劇終',
+      stats: '屬性', clues: '線索', rules: '規則帳本', log: '遊玩紀錄',
+      logEmpty: '每一次選擇、擲骰與規則生效都會記錄在這裡。', head: '帳本雜湊',
+      locked: '目前狀態下無法選擇。',
+      needsAi: '選用項目。需要你自己的本機 AI（第 2 或第 3 層）。完成故事並不需要它。',
+      rule: '規則', enforced: '規則生效', standing: '有效', blocking: '正在阻擋某個選項',
+      pass: '成功', fail: '失敗', need: '需要',
+      again: '再玩一次', sameSeed: '用同一個種子重玩',
+      sheetLede: '這就是譯者在 Excel 中開啟的那張表。預留位置 {{user}}、屬性鍵與線索 ID 在每一欄中都必須完全一致。只要有一處被更動或遺漏，驗證器就會拒絕這張表。',
+      download: '下載 CSV（UTF-8，含 BOM）', rows: '列', columns: '種語言',
+      pkgLede: '以下內容全部由瀏覽器根據本頁內嵌的套件計算得出，不會傳送到任何地方。',
+      fId: '故事 ID', fVersion: '版本', fLicense: '故事授權', fNodes: '分鏡 / 結局',
+      fStrings: '每種語言的字串數', fAi: '是否必須使用 AI', no: '否', fFence: '不可信文字政策',
+      fDeclared: '宣告的 content_sha256', fComputed: '本瀏覽器計算結果',
+      verified: '一致', mismatch: '不一致', fSelf: 'SHA-256 自我檢測', fGloss: '鎖定詞彙表',
+      footer: 'Caprica 開放格式。播放器與驗證器採用 MIT 授權。故事的權利屬於作者。'
+    }
+  };
+
+  var app = { locale: 'en', tab: 'play', game: null, name: '', seed: '' };
+
+  function pickLocale() {
+    var wanted = (navigator.languages || [navigator.language || 'en']);
+    for (var i = 0; i < wanted.length; i++) {
+      var tag = String(wanted[i]).toLowerCase();
+      if (tag.indexOf('ko') === 0) { return 'ko'; }
+      if (tag.indexOf('ja') === 0) { return 'ja'; }
+      if (tag.indexOf('zh') === 0) {
+        return /tw|hk|mo|hant/.test(tag) ? 'zh-TW' : 'zh-CN';
+      }
+      if (tag.indexOf('en') === 0) { return 'en'; }
+    }
+    return 'en';
+  }
+
+  function ui(key) { return UI[app.locale][key]; }
+
+  function randomSeed() {
+    var bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  // Story text lookup with placeholder substitution. Returns a plain string.
+  function t(key) {
+    var table = PKG.strings[app.locale] || PKG.strings[PKG.default_locale];
+    var text = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key;
+    return text.replace(/\{\{([a-z][a-z0-9_.]*)\}\}/g, function (whole, name) {
+      if (name === 'user') { return app.name || ui('defaultName'); }
+      if (name.indexOf('stat.') === 0 && app.game) { return String(app.game.stats[name.slice(5)]); }
+      if (name.indexOf('stat.') === 0) { return String(PKG.stats[name.slice(5)].initial); }
+      if (name.indexOf('clue.') === 0) { return t(PKG.clues[name.slice(5)].label); }
+      return whole;
+    });
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  // ------------------------------------------------------------ chrome ---
+
+  function renderChrome() {
+    document.documentElement.lang = app.locale;
+    document.title = 'Caprica: ' + t(PKG.title);
+    document.getElementById('tagline').textContent = ui('tagline');
+    document.getElementById('footer').textContent = ui('footer');
+
+    var langs = document.getElementById('langs');
+    clear(langs);
+    LANGS.forEach(function (pair) {
+      var b = el('button', null, pair[1]);
+      b.type = 'button';
+      b.lang = pair[0];
+      b.setAttribute('aria-pressed', String(pair[0] === app.locale));
+      b.addEventListener('click', function () { app.locale = pair[0]; render(); });
+      langs.appendChild(b);
+    });
+
+    var tabs = document.getElementById('tabs');
+    clear(tabs);
+    [['play', 'tabPlay'], ['sheet', 'tabSheet'], ['pkg', 'tabPkg']].forEach(function (pair) {
+      var b = el('button', null, ui(pair[1]));
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(pair[0] === app.tab));
+      b.addEventListener('click', function () { app.tab = pair[0]; render(); });
+      tabs.appendChild(b);
+      document.getElementById('view-' + pair[0]).hidden = pair[0] !== app.tab;
+    });
+  }
+
+  // -------------------------------------------------------------- play ---
+
+  function begin(startId) {
+    app.seed = (app.seed || '').replace(/[^0-9a-zA-Z_-]/g, '').slice(0, 32) || randomSeed();
+    app.game = Caprica.newGame(PKG, startId, app.seed);
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function renderSetup(story) {
+    story.appendChild(el('p', 'eyebrow', PKG.id + ' ' + PKG.version));
+    story.appendChild(el('h2', null, t(PKG.title)));
+    story.appendChild(el('p', 'prose', t(PKG.summary)));
+
+    if (!app.seed) { app.seed = randomSeed(); }
+    var setup = el('div', 'setup');
+    var fields = el('div', 'fields');
+    [['name', 'name', ui('defaultName'), 24], ['seed', 'seed', '', 32]].forEach(function (f) {
+      var label = el('label', 'field', ui(f[0]));
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = f[3];
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.placeholder = f[2];
+      input.value = app[f[1]];
+      input.addEventListener('input', function () { app[f[1]] = input.value; });
+      label.appendChild(input);
+      fields.appendChild(label);
+    });
+    setup.appendChild(fields);
+    setup.appendChild(el('p', 'hint', ui('seedHint')));
+    story.appendChild(setup);
+
+    story.appendChild(el('p', 'eyebrow', ui('chooseStart')));
+    var list = el('ol', 'choices');
+    PKG.starts.forEach(function (start, i) {
+      var li = el('li');
+      var b = el('button', 'choice');
+      b.type = 'button';
+      b.appendChild(el('span', 'n', String(i + 1).padStart(2, '0')));
+      b.appendChild(el('span', 'label', t(start.label)));
+      b.addEventListener('click', function () { begin(start.id); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    story.appendChild(list);
+  }
+
+  function renderCut(story) {
+    var game = app.game;
+    var node = PKG.nodes[game.node];
+    var ending = node.kind === 'ending';
+    story.appendChild(el('p', 'eyebrow',
+      ending ? ui('ending') : ui('cut') + ' ' + String(game.step + 1).padStart(2, '0')));
+    story.appendChild(el('h2', null, t(node.title)));
+    story.appendChild(el('p', 'prose', t(node.text)));
+
+    if (ending) {
+      var again = el('div', 'again');
+      var fresh = el('button', 'btn', ui('again'));
+      fresh.type = 'button';
+      fresh.addEventListener('click', function () { app.game = null; app.seed = ''; render(); });
+      var same = el('button', 'btn ghost', ui('sameSeed') + ' (' + game.seed + ')');
+      same.type = 'button';
+      same.addEventListener('click', function () { app.game = null; render(); });
+      again.appendChild(fresh);
+      again.appendChild(same);
+      story.appendChild(again);
+      return;
+    }
+
+    var list = el('ol', 'choices');
+    node.choices.forEach(function (choice, i) {
+      var state = Caprica.availability(PKG, choice, game);
+      var li = el('li');
+      var b = el('button', 'choice');
+      b.type = 'button';
+      b.disabled = !state.ok;
+      b.appendChild(el('span', 'n', String(i + 1).padStart(2, '0')));
+      var label = el('span', 'label', t(choice.label));
+      if (!state.ok) {
+        var why = state.why === 'tier' ? ui('needsAi')
+          : state.why === 'rule' ? ui('rule') + ': ' + t(state.rule.text)
+          : ui('locked');
+        label.appendChild(el('span', 'why', why));
+      }
+      b.appendChild(label);
+      b.addEventListener('click', function () {
+        Caprica.take(PKG, game, choice.id);
+        render();
+        window.scrollTo(0, 0);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    story.appendChild(list);
+  }
+
+  function panel(title) {
+    var p = el('section', 'panel');
+    p.appendChild(el('h3', null, title));
+    return p;
+  }
+
+  function describeCheck(check) {
+    if (check.kind === 'ox') {
+      var names = check.clues.map(function (c) { return t(PKG.clues[c].label); }).join(', ');
+      return 'OX ' + names + ': ' + (check.pass ? 'O' : 'X');
+    }
+    var text = check.count + 'd' + check.sides + ' [' + check.rolls.join(', ') + ']';
+    if (check.stat) { text += ' + ' + t(PKG.stats[check.stat].label) + ' ' + check.bonus; }
+    return text + ' = ' + check.total + ', ' + ui('need') + ' ' + check.dc + ': ' + (check.pass ? ui('pass') : ui('fail'));
+  }
+
+  function renderSide(side) {
+    var game = app.game;
+
+    var stats = panel(ui('stats'));
+    Object.keys(PKG.stats).forEach(function (key) {
+      var def = PKG.stats[key];
+      var value = game ? game.stats[key] : def.initial;
+      var row = el('div', 'stat');
+      row.appendChild(el('span', null, t(def.label)));
+      row.appendChild(el('span', 'v', value + ' / ' + def.max));
+      var pips = el('div', 'pips');
+      for (var i = def.min; i < def.max; i++) { pips.appendChild(el('i', i < value ? 'on' : null)); }
+      row.appendChild(pips);
+      stats.appendChild(row);
+    });
+    side.appendChild(stats);
+
+    var clues = panel(ui('clues'));
+    var clueList = el('ul', 'list');
+    Object.keys(PKG.clues).forEach(function (id) {
+      var held = !!(game && game.clues[id] === true);
+      clueList.appendChild(el('li', held ? 'held' : 'missing', t(PKG.clues[id].label)));
+    });
+    clues.appendChild(clueList);
+    side.appendChild(clues);
+
+    var rules = panel(ui('rules'));
+    var ruleList = el('ul', 'list rules');
+    PKG.rules.forEach(function (rule) {
+      var live = false;
+      if (game && rule.kind === 'gate' && PKG.nodes[game.node].kind !== 'ending') {
+        live = PKG.nodes[game.node].choices.some(function (c) {
+          var s = Caprica.availability(PKG, c, game);
+          return !s.ok && s.why === 'rule' && s.rule.id === rule.id;
+        });
+      }
+      if (game && rule.kind === 'redirect') {
+        live = game.log.some(function (e) { return e.redirect === rule.id; });
+      }
+      var li = el('li', live ? 'live' : null, t(rule.text));
+      var status = !live ? ui('standing') : rule.kind === 'gate' ? ui('blocking') : ui('enforced');
+      li.appendChild(el('small', null, rule.id + ' / ' + rule.kind + ' / ' + status));
+      ruleList.appendChild(li);
+    });
+    rules.appendChild(ruleList);
+    side.appendChild(rules);
+
+    var log = panel(ui('log'));
+    if (!game || game.log.length === 0) {
+      log.appendChild(el('p', 'empty', ui('logEmpty')));
+    } else {
+      var entries = el('ol', 'log');
+      game.log.slice().reverse().forEach(function (entry) {
+        var li = el('li', null,
+          '#' + String(entry.n).padStart(2, '0') + ' ' + entry.from + '/' + entry.choice + ' > ' + entry.to);
+        if (entry.check) { li.appendChild(el('span', 'd', describeCheck(entry.check))); }
+        if (entry.redirect) {
+          var rule = PKG.rules.filter(function (r) { return r.id === entry.redirect; })[0];
+          li.appendChild(el('span', 'r', ui('enforced') + ' (' + rule.id + '): ' + t(rule.text)));
+        }
+        entries.appendChild(li);
+      });
+      log.appendChild(entries);
+    }
+    if (game) {
+      log.appendChild(el('p', 'head', ui('seed') + ' ' + game.seed + ' / ' + ui('head') + ' ' + game.head.slice(0, 16)));
+    }
+    side.appendChild(log);
+  }
+
+  function renderPlay() {
+    var story = document.getElementById('story');
+    var side = document.getElementById('side');
+    clear(story);
+    clear(side);
+    if (app.game) { renderCut(story); } else { renderSetup(story); }
+    renderSide(side);
+  }
+
+  // ------------------------------------------------------------- sheet ---
+
+  function downloadCsv() {
+    var blob = new Blob([Caprica.exportCsv(PKG)], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = PKG.id.replace(/-/g, '_') + '_i18n.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function renderSheet() {
+    var view = document.getElementById('view-sheet');
+    clear(view);
+    var locales = Caprica.sheetLocales(PKG);
+    var rows = Caprica.sheetRows(PKG);
+
+    view.appendChild(el('p', 'eyebrow', 'caprica-i18n-sheet-v1'));
+    view.appendChild(el('p', 'lede', ui('sheetLede')));
+    var b = el('button', 'btn', ui('download'));
+    b.type = 'button';
+    b.addEventListener('click', downloadCsv);
+    view.appendChild(b);
+    view.appendChild(el('p', 'head', rows.length + ' ' + ui('rows') + ' / ' + locales.length + ' ' + ui('columns')));
+
+    var wrap = el('div', 'tablewrap');
+    wrap.tabIndex = 0;
+    var table = el('table', 'sheet');
+    var thead = el('thead');
+    var hr = el('tr');
+    ['key', 'context'].concat(locales).forEach(function (name) {
+      hr.appendChild(el('th', name === app.locale ? 'cur' : null, name));
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = el('tbody');
+    rows.forEach(function (row) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'k', row[0]));
+      tr.appendChild(el('td', 'c', row[1]));
+      locales.forEach(function (locale, i) {
+        var td = el('td', 't' + (locale === app.locale ? ' cur' : ''), row[i + 2]);
+        td.lang = locale;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    view.appendChild(wrap);
+  }
+
+  // ----------------------------------------------------------- package ---
+
+  var computedHash = null;
+
+  function renderPkg() {
+    var view = document.getElementById('view-pkg');
+    clear(view);
+    if (computedHash === null) { computedHash = Caprica.contentHash(PKG); }
+    var selfTest = Caprica.sha256Hex('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+      && Caprica.diceRoll('caprica', 'abyss-lighthouse', 'cave', 'c_search', 3, 0, 6) === 6;
+    var nodes = Object.keys(PKG.nodes);
+    var endings = nodes.filter(function (id) { return PKG.nodes[id].kind === 'ending'; }).length;
+
+    view.appendChild(el('p', 'eyebrow', PKG.format));
+    view.appendChild(el('p', 'lede', ui('pkgLede')));
+
+    var dl = el('dl', 'facts');
+    var fact = function (label, value, cls) {
+      dl.appendChild(el('dt', null, label));
+      dl.appendChild(el('dd', cls || null, value));
+    };
+    var same = computedHash === PKG.content_sha256;
+    fact(ui('fId'), PKG.id);
+    fact(ui('fVersion'), PKG.version);
+    fact(ui('fLicense'), PKG.license + ' / ' + PKG.author);
+    fact(ui('fNodes'), (nodes.length - endings) + ' / ' + endings);
+    fact(ui('fStrings'), Object.keys(PKG.strings[PKG.default_locale]).length + ' x ' + PKG.locales.join(', '));
+    fact(ui('fAi'), PKG.ai.required ? 'true' : ui('no') + ' (ai.required = false)');
+    fact(ui('fFence'), PKG.ai.fence.policy + '  ' + PKG.ai.fence.open + ' ... ' + PKG.ai.fence.close);
+    fact(ui('fDeclared'), PKG.content_sha256);
+    fact(ui('fComputed'), computedHash + '  ' + (same ? ui('verified') : ui('mismatch')), same ? 'ok' : 'bad');
+    fact(ui('fSelf'), selfTest ? ui('verified') : ui('mismatch'), selfTest ? 'ok' : 'bad');
+    PKG.glossary.terms.forEach(function (term) {
+      fact(ui('fGloss') + ': ' + term.id, PKG.locales.map(function (l) { return term.forms[l]; }).join('  /  '));
+    });
+    view.appendChild(dl);
+  }
+
+  function render() {
+    renderChrome();
+    if (app.tab === 'play') { renderPlay(); }
+    if (app.tab === 'sheet') { renderSheet(); }
+    if (app.tab === 'pkg') { renderPkg(); }
+  }
+
+  app.locale = pickLocale();
+  render();
+})();
+</script>
+</body>
+</html>

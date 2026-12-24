@@ -1,0 +1,100 @@
+# Rust build output
+target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Environment files and local configuration
+.env
+.env.*
+.env*
+!.env.example
+site.local.env
+*.local.env
+.dev.vars
+.dev.vars.*
+.wrangler/
+.vercel/
+.netlify/
+
+# Databases and local state
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite*
+*.sqlite3
+
+# Secrets, keys and credentials
+*secret*
+*Secret*
+*SECRET*
+*api_key*
+*apikey*
+*API_KEY*
+openai*key*
+anthropic*key*
+*credential*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+.netrc
+
+# Private and archived working folders
+_비밀*/
+_Old/
+_old/
+_private/
+
+# Editors, tools and operating systems
+.idea/
+.vscode/
+.claude/
+.agent/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node tooling (only used for scripts/check-demo.mjs, which has no dependencies)
+node_modules/
+
+# Logs and scratch output
+*.log
+*.tmp
+tmp/
+out/
+
+# Browser test artifacts
+.playwright-mcp/
+.impeccable/
+
+# Key and token file names required by the project security audit.
+# Note: *token* also matches source files with "token" in their name;
+# name such files differently (for example lexer.rs).
+/target/
+site.env
+_비밀(깃 제외)/
+_MCP 열쇠.txt
+*token*
+*credentials*
+.aws/
+cloudflare*token*
+gemini*key*
+vworld_key*
+juso_key*
+data_go_kr*
+game_key*
+game_api*
+playfab*
+photon*
+unity*key*

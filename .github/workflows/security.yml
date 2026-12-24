@@ -1,0 +1,57 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  test:
+    name: cargo test and package validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      - name: cargo test --workspace
+        run: cargo test --workspace --locked
+
+      - name: Validate the shipped example and its localization sheet
+        run: >
+          cargo run --locked -p caprica_validator --
+          examples/abyss_lighthouse_5lang.caprica.json
+          --i18n examples/abyss_lighthouse_i18n.csv
+
+      - name: Check that the web demo agrees with the validator
+        run: node scripts/check-demo.mjs
+
+  hygiene:
+    name: secret and user-path hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: No secrets, no OS user paths, no forbidden files
+        run: bash scripts/hygiene.sh

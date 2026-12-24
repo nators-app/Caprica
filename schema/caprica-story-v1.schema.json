@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nators-app/Caprica/schema/caprica-story-v1.schema.json",
+  "title": "Caprica story package v1",
+  "description": "A declarative interactive story: storyboard nodes, stats, clues, a rule ledger and a string table per language. The schema covers structure only. Safety, content addressing, placeholder preservation and Tier-1 reachability are enforced by caprica-validate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format", "id", "version", "title", "summary", "author", "license",
+    "default_locale", "locales", "content_sha256", "ai", "starts", "nodes", "strings"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "caprica-story-v1" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+    "version": { "type": "string", "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$" },
+    "title": { "$ref": "#/$defs/stringKey" },
+    "summary": { "$ref": "#/$defs/stringKey" },
+    "author": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1, "description": "License of the story chosen by its author, for example CC-BY-4.0 or All-Rights-Reserved." },
+    "default_locale": { "$ref": "#/$defs/locale" },
+    "locales": {
+      "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/locale" }
+    },
+    "content_sha256": {
+      "type": "string", "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonical JSON of the package with this field removed."
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "fence"],
+      "properties": {
+        "required": { "const": false, "description": "A story may never need a model to be finished." },
+        "fence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["policy", "open", "close"],
+          "properties": {
+            "policy": { "const": "data-only" },
+            "open": { "type": "string", "minLength": 1, "maxLength": 32 },
+            "close": { "type": "string", "minLength": 1, "maxLength": 32 }
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "placeholders": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" } },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "forms"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "forms": {
+                "type": "object",
+                "description": "Locked spelling of the term in every locale of the package.",
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object", "maxProperties": 32,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "initial", "min", "max"],
+        "properties": {
+          "label": { "$ref": "#/$defs/stringKey" },
+          "initial": { "$ref": "#/$defs/int" },
+          "min": { "$ref": "#/$defs/int" },
+          "max": { "$ref": "#/$defs/int" }
+        }
+      }
+    },
+    "clues": {
+      "type": "object", "maxProperties": 64,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": { "label": { "$ref": "#/$defs/stringKey" } }
+      }
+    },
+    "rules": {
+      "type": "array", "maxItems": 128,
+      "items": { "oneOf": [{ "$ref": "#/$defs/gateRule" }, { "$ref": "#/$defs/redirectRule" }] }
+    },
+    "starts": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "node"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "$ref": "#/$defs/stringKey" },
+          "node": { "$ref": "#/$defs/id" },
+          "stats": { "type": "object", "additionalProperties": { "$ref": "#/$defs/int" } },
+          "clues": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+        }
+      }
+    },
+    "nodes": {
+      "type": "object", "minProperties": 1, "maxProperties": 2000,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/node" }
+    },
+    "strings": {
+      "type": "object",
+      "description": "locale -> string key -> text. Every locale carries exactly the same keys.",
+      "propertyNames": { "$ref": "#/$defs/locale" },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "$ref": "#/$defs/stringKey" },
+        "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 8000 }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+    "stringKey": { "type": "string", "pattern": "^[a-z][a-z0-9_.]{0,95}$" },
+    "locale": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+    "int": { "type": "integer", "minimum": -1000000, "maximum": 1000000 },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "title", "text"],
+      "properties": {
+        "kind": { "enum": ["cut", "ending"] },
+        "title": { "$ref": "#/$defs/stringKey" },
+        "text": { "$ref": "#/$defs/stringKey" },
+        "choices": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/choice" } }
+      },
+      "if": { "properties": { "kind": { "const": "ending" } } },
+      "then": { "properties": { "choices": { "maxItems": 0 } } },
+      "else": { "required": ["choices"], "properties": { "choices": { "minItems": 1 } } }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/stringKey" },
+        "goto": { "$ref": "#/$defs/id" },
+        "check": { "oneOf": [{ "$ref": "#/$defs/diceCheck" }, { "$ref": "#/$defs/oxCheck" }] },
+        "requires": { "$ref": "#/$defs/cond" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "tags": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "tier": { "enum": [1, 2, 3], "default": 1, "description": "1 needs no AI. 2 and 3 are optional extras for the player's own model." },
+        "ai_brief": { "$ref": "#/$defs/stringKey" }
+      },
+      "oneOf": [
+        { "required": ["goto"], "not": { "required": ["check"] } },
+        { "required": ["check"], "not": { "required": ["goto"] } }
+      ]
+    },
+    "diceCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "count", "sides", "dc", "pass", "fail"],
+      "properties": {
+        "kind": { "const": "dice" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "sides": { "type": "integer", "minimum": 2, "maximum": 100 },
+        "stat": { "$ref": "#/$defs/id" },
+        "dc": { "$ref": "#/$defs/int" },
+        "pass": { "$ref": "#/$defs/id" },
+        "fail": { "$ref": "#/$defs/id" }
+      }
+    },
+    "oxCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "clues", "pass", "fail"],
+      "properties": {
+        "kind": { "const": "ox" },
+        "clues": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "pass": { "$ref": "#/$defs/id" },
+        "fail": { "$ref": "#/$defs/id" }
+      }
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "stat", "value"],
+          "properties": { "op": { "enum": ["add", "set"] }, "stat": { "$ref": "#/$defs/id" }, "value": { "$ref": "#/$defs/int" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "clue"],
+          "properties": { "op": { "enum": ["grant", "revoke"] }, "clue": { "$ref": "#/$defs/id" } }
+        }
+      ]
+    },
+    "cond": {
+      "description": "The whole condition language. At most 8 levels deep and 64 terms.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op"],
+          "properties": { "op": { "const": "always" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "of"],
+          "properties": { "op": { "enum": ["all", "any"] }, "of": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cond" } } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "of"],
+          "properties": { "op": { "const": "not" }, "of": { "$ref": "#/$defs/cond" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "key", "cmp", "value"],
+          "properties": {
+            "op": { "const": "stat" },
+            "key": { "$ref": "#/$defs/id" },
+            "cmp": { "enum": ["<", "<=", "==", "!=", ">=", ">"] },
+            "value": { "$ref": "#/$defs/int" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "id"],
+          "properties": { "op": { "const": "has_clue" }, "id": { "$ref": "#/$defs/id" } }
+        }
+      ]
+    },
+    "gateRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "text", "blocks_tag", "unless"],
+      "properties": {
+        "kind": { "const": "gate" },
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/stringKey" },
+        "blocks_tag": { "$ref": "#/$defs/id" },
+        "unless": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "redirectRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "text", "when", "goto"],
+      "properties": {
+        "kind": { "const": "redirect" },
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/stringKey" },
+        "when": { "$ref": "#/$defs/cond" },
+        "goto": { "$ref": "#/$defs/id" }
+      }
+    }
+  }
+}

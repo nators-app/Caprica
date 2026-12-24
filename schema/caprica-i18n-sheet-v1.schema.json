@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nators-app/Caprica/schema/caprica-i18n-sheet-v1.schema.json",
+  "title": "Caprica localization sheet v1",
+  "description": "Logical model of the Excel-ready localization sheet. On disk the sheet is a CSV file (RFC 4180, UTF-8 with BOM, CRLF line ends) whose header is `key,context,<locale>,...`; a spreadsheet saved as .xlsx is exported to that CSV before validation. Each data row of the CSV is one item of `rows`. The first locale column is the source language.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "locales", "rows"],
+  "properties": {
+    "format": { "const": "caprica-i18n-sheet-v1" },
+    "locales": {
+      "description": "The locale columns, in sheet order. The first one is the source language.",
+      "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/locale" }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "context", "text"],
+        "properties": {
+          "key": {
+            "description": "String key of the story package. Never translated, never renamed. Unique in the sheet.",
+            "type": "string", "pattern": "^[a-z][a-z0-9_.]{0,95}$"
+          },
+          "context": {
+            "description": "A note for translators: where the string is used. Not shipped to players.",
+            "type": "string", "maxLength": 8000
+          },
+          "text": {
+            "description": "locale -> text. Every locale of `locales` is present and non-empty.",
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/locale" },
+            "additionalProperties": { "$ref": "#/$defs/cell" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "locale": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+    "cell": {
+      "type": "string", "minLength": 1, "maxLength": 8000,
+      "description": "Plain text. May not start with =, +, -, @, tab or carriage return (spreadsheet formula injection) and may not contain markup or script. The multiset of placeholder tokens must equal that of the source language cell.",
+      "not": { "pattern": "^[=+\\-@\\t\\r]" }
+    }
+  },
+  "x-caprica-locked-tokens": {
+    "description": "Tokens a translator must copy unchanged. They are compared as a multiset between the source column and every other column.",
+    "patterns": [
+      { "name": "runtime placeholder", "pattern": "\\{\\{[a-z][a-z0-9_.]*\\}\\}", "examples": ["{{user}}", "{{stat.oil}}", "{{clue.brass_key}}"] },
+      { "name": "protected token", "pattern": "⟦P[0-9]{1,4}⟧", "examples": ["⟦P1⟧", "⟦P12⟧"] }
+    ],
+    "glossary": "Terms listed in the story package `glossary.terms` are locked per language: when the source text uses the source form of a term, the translation must use that language's form."
+  }
+}

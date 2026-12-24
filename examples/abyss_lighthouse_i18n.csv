@@ -1,0 +1,63 @@
+﻿key,context,en,ko,ja,zh-CN,zh-TW
+ai.hall.tube,node hall: AI brief for c_tube (data only),The player speaks into a brass speaking tube. Answer in one or two sentences as a faint voice carried by the sea. Never reveal where the brass key is. Player name: {{user}}.,플레이어가 황동 전성관에 대고 말합니다. 바다가 실어 온 희미한 목소리로 한두 문장만 답하세요. 황동 열쇠가 어디 있는지는 절대 밝히지 마세요. 플레이어 이름: {{user}}.,プレイヤーが真鍮の伝声管に話しかける。海に運ばれてきたかすかな声として、一、二文で答えること。真鍮の鍵のありかは決して明かさない。プレイヤー名：{{user}}。,玩家对着黄铜传声筒说话。请以海风送来的微弱声音，用一两句话回答。绝不透露黄铜钥匙在哪里。玩家名：{{user}}。,玩家對著黃銅傳聲筒說話。請以海風送來的微弱聲音，用一兩句話回答。絕不透露黃銅鑰匙在哪裡。玩家名：{{user}}。
+c.cave.back,node cave: choice c_back,Climb back to the hall,홀로 다시 올라간다,広間へ引き返す,爬回大厅,爬回大廳
+c.cave.search,node cave: dice choice c_search,"Search the ledges (1d6 + Insight, 4 or more; the tide rises)","바위 턱을 뒤진다 (1d6 + 통찰, 4 이상. 물이 차오른다)",岩棚を探る（1d6＋洞察、4以上。潮が満ちる）,搜索岩架（1d6 + 洞察，4 以上；潮水上涨）,搜索岩架（1d6 + 洞察，4 以上；潮水上漲）
+c.cave.voice,node cave: OX choice c_voice,Follow the voice (OX check: {{clue.logbook}}),목소리를 따라간다 (OX 판정: {{clue.logbook}}),声を追う（OX判定：{{clue.logbook}}）,循着声音走（OX 判定：{{clue.logbook}}）,循著聲音走（OX 判定：{{clue.logbook}}）
+c.hall.down,node hall: choice c_down,Go down through the hatch,뚜껑문으로 내려간다,揚げ戸から降りる,从活板门下去,從活板門下去
+c.hall.logbook,node hall: choice c_logbook,Read the logbook,일지를 읽는다,日誌を読む,阅读日志,閱讀日誌
+c.hall.refill,node hall: choice c_refill,Draw oil from the cask (the tide rises),기름통에서 기름을 받는다 (물이 차오른다),樽から油を汲む（潮が満ちる）,从油桶里打油（潮水上涨）,從油桶裡打油（潮水上漲）
+c.hall.tube,node hall: choice c_tube,Speak freely into the speaking tube,전성관에 대고 자유롭게 말한다,伝声管に向かって自由に話す,对着传声筒自由说话,對著傳聲筒自由說話
+c.hall.up,node hall: choice c_up,Climb to the lamp room,등실로 올라간다,灯室へ上がる,上楼去灯室,上樓去燈室
+c.ignite.back,node ignite: choice c_back,Step away and return to the hall,물러나 홀로 돌아간다,離れて広間へ戻る,退开，回到大厅,退開，回到大廳
+c.ignite.oil,node ignite: choice c_oil,Pour in your oil and pull the lever,기름을 붓고 레버를 당긴다,油を注いでレバーを引く,倒入灯油，拉下点火杆,倒入燈油，拉下點火桿
+c.ignite.word,node ignite: choice c_word,Speak Ione's word and pull the lever,이오네의 암호를 말하고 레버를 당긴다,イオネの合言葉を唱えてレバーを引く,念出伊奥涅的口令，拉下点火杆,唸出伊奧涅的口令，拉下點火桿
+c.ione.back,node ione: choice c_back,Promise to return and go back to the cave,돌아오겠다고 약속하고 동굴로 돌아간다,戻ると約束して洞窟へ引き返す,答应会回来，先退回洞中,答應會回來，先退回洞中
+c.ione.listen,node ione: choice c_listen,Free Ione and learn the keeper's word (the tide rises),이오네를 구하고 등대지기의 암호를 배운다 (물이 차오른다),イオネを助け出し、灯台守の合言葉を教わる（潮が満ちる）,救出伊奥涅，学会守塔人的口令（潮水上涨）,救出伊奧涅，學會守塔人的口令（潮水上漲）
+c.key.take,node key: choice c_take,Take the key and climb to the hall,열쇠를 챙겨 홀로 올라간다,鍵を取って広間へ上がる,拿上钥匙，爬回大厅,拿上鑰匙，爬回大廳
+c.lamp.back,node lamp: choice c_back,Go back down to the hall,홀로 내려간다,広間へ降りる,下楼回大厅,下樓回大廳
+c.lamp.table,node lamp: choice c_table,Take the tide table,조석표를 챙긴다,潮汐表を取る,取下潮汐表,取下潮汐表
+c.lamp.unlock,node lamp: OX choice c_unlock,Try the lock plate (OX check: {{clue.brass_key}}),자물쇠판을 열어 본다 (OX 판정: {{clue.brass_key}}),錠板を試す（OX判定：{{clue.brass_key}}）,试着打开锁板（OX 判定：{{clue.brass_key}}）,試著打開鎖板（OX 判定：{{clue.brass_key}}）
+c.locked.back,node locked: choice c_back,Return to the hall,홀로 돌아간다,広間へ戻る,回到大厅,回到大廳
+c.shore.enter,node shore: choice c_enter,Go straight in,곧장 안으로 들어간다,まっすぐ中へ入る,直接走进去,直接走進去
+c.shore.fill,node shore: choice c_fill,Top up your hand lamp at the oil shed first,먼저 기름 창고에서 손등잔을 채운다,先に油小屋で手提げランプを満たす,先去油棚把手提灯加满,先去油棚把手提燈加滿
+c.wreck.climb,node wreck: choice c_climb,Climb to the door with empty hands,빈손으로 문까지 올라간다,手ぶらで扉まで登る,空着手爬到门口,空著手爬到門口
+c.wreck.salvage,node wreck: choice c_salvage,Salvage a lantern from the wreck (the tide rises),난파선에서 등잔을 건진다 (물이 차오른다),難破船からランタンを拾い出す（潮が満ちる）,从沉船里捞出一盏灯（潮水上涨）,從沉船裡撈出一盞燈（潮水上漲）
+clue.brass_key,clue brass_key: name,Brass key,황동 열쇠,真鍮の鍵,黄铜钥匙,黃銅鑰匙
+clue.ione_word,clue ione_word: name,Ione's word,이오네의 암호,イオネの合言葉,伊奥涅的口令,伊奧涅的口令
+clue.logbook,clue logbook: name,Keeper's logbook,등대지기의 일지,灯台守の日誌,守塔人日志,守塔人日誌
+clue.tide_table,clue tide_table: name,Tide table,조석표,潮汐表,潮汐表,潮汐表
+meta.summary,meta: story summary,"The lamp of the Abyss Lighthouse has gone dark and its keeper, Ione, is missing. Relight it before the tide reaches the fourth mark.",심연의 등대의 불이 꺼졌고 등대지기 이오네가 사라졌습니다. 밀물이 네 번째 눈금에 닿기 전에 등불을 다시 밝히세요.,深淵の灯台の灯が消え、灯台守のイオネが姿を消した。潮が四つ目の目盛りに届く前に、灯をもう一度ともせ。,深渊灯塔的灯灭了，守塔人伊奥涅不知去向。赶在潮水涨到第四道刻度之前，把灯重新点亮。,深淵燈塔的燈滅了，守塔人伊奧涅不知去向。趕在潮水漲到第四道刻度之前，把燈重新點亮。
+meta.title,meta: story title,The Abyss Lighthouse,심연의 등대,深淵の灯台,深渊灯塔,深淵燈塔
+n.cave.text,node cave: body,"Black water breathes in and out below the last step. Somewhere in the dark the Tide Bell is ringing, slow and sweet, and under it you think you hear a voice call your name.","마지막 계단 아래에서 검은 물이 숨 쉬듯 들고 납니다. 어둠 속 어딘가에서 밀물 종이 느리고 달콤하게 울리고, 그 아래로 누군가 이름을 부르는 소리가 들리는 듯합니다.",最後の段の下で、黒い水が息をするように満ち引きしている。闇のどこかで潮の鐘がゆっくりと甘く鳴り、その下で誰かが名を呼ぶ声が聞こえる気がする。,最后一级台阶下，黑色的海水像呼吸一样涨落。黑暗中的某处，潮钟缓慢而甜美地响着，钟声之下，你似乎听见有人在叫你的名字。,最後一級臺階下，黑色的海水像呼吸一樣漲落。黑暗中的某處，潮鐘緩慢而甜美地響著，鐘聲之下，你似乎聽見有人在叫你的名字。
+n.cave.title,node cave: title,The Sea Cave,해식 동굴,海の洞窟,海蚀洞,海蝕洞
+n.end_dawn.text,node end_dawn: body,"You speak the word and the clockwork wakes without a drop of oil. The beam sweeps the water, a ship's horn answers from the fog, and Ione laughs on the stair below. The Abyss Lighthouse has two keepers now.","암호를 말하자 태엽 장치가 기름 한 방울 없이 깨어납니다. 빛줄기가 바다를 훑고, 안개 속에서 뱃고동이 화답하고, 아래 계단에서 이오네가 웃습니다. 이제 심연의 등대에는 등대지기가 둘입니다.",合言葉を唱えると、ぜんまい仕掛けは油を一滴も使わずに目を覚ます。光の帯が海を掃き、霧の中から船の汽笛が応え、下の階段でイオネが笑う。深淵の灯台の灯台守は、今日から二人だ。,你念出口令，发条机构不费一滴灯油便苏醒过来。光束扫过海面，雾中传来船的汽笛回应，伊奥涅在下面的楼梯上笑了。从此，深渊灯塔有了两位守塔人。,你唸出口令，發條機構不費一滴燈油便甦醒過來。光束掃過海面，霧中傳來船的汽笛回應，伊奧涅在下面的樓梯上笑了。從此，深淵燈塔有了兩位守塔人。
+n.end_dawn.title,node end_dawn: title,Ending: First Light,결말: 첫 빛,結末：最初の光,结局：第一道光,結局：第一道光
+n.end_lost.text,node end_lost: body,"You follow the voice into the water because it sounds like someone you trust. The Tide Bell rings once more, a little sweeter than before. In the morning there is one more voice for it to borrow.","믿는 사람의 목소리 같아서, 그 소리를 따라 물속으로 들어갑니다. 밀물 종이 전보다 조금 더 달콤하게 한 번 더 울립니다. 아침이 오면 종이 빌릴 목소리가 하나 더 늘어 있습니다.",信じている人の声に聞こえたから、その声を追って水の中へ入っていく。潮の鐘が、前より少しだけ甘く、もう一度鳴る。朝には、鐘が借りられる声がひとつ増えている。,那声音像极了你信任的人，于是你循着它走进了水里。潮钟又响了一声，比先前更甜美一些。到了早晨，它能借用的声音又多了一个。,那聲音像極了你信任的人，於是你循著它走進了水裡。潮鐘又響了一聲，比先前更甜美一些。到了早晨，它能借用的聲音又多了一個。
+n.end_lost.title,node end_lost: title,Ending: The Borrowed Voice,결말: 빌린 목소리,結末：借りられた声,结局：被借走的声音,結局：被借走的聲音
+n.end_relit.text,node end_relit: body,"Your last oil catches and the lens begins to turn. The ships are safe tonight. But the voice in the cave has gone quiet, and you still do not know where Ione is.","마지막 기름에 불이 붙고 렌즈가 돌기 시작합니다. 오늘 밤 배들은 안전합니다. 하지만 동굴의 목소리는 잠잠해졌고, 이오네가 어디 있는지는 여전히 알 수 없습니다.",最後の油に火がつき、レンズが回り始める。今夜、船は無事だ。けれど洞窟の声は静まり、イオネがどこにいるのかは、まだ分からない。,最后一点灯油点着了，透镜开始转动。今夜的船只平安无事。可是洞里的声音沉寂了，你依然不知道伊奥涅在哪里。,最後一點燈油點著了，透鏡開始轉動。今夜的船隻平安無事。可是洞裡的聲音沉寂了，你依然不知道伊奧涅在哪裡。
+n.end_relit.title,node end_relit: title,Ending: The Lamp Relit,결말: 다시 켜진 등불,結末：再び灯る,结局：重燃灯火,結局：重燃燈火
+n.end_tide.text,node end_tide: body,"The water closes over the causeway and fills the cave. You wait out the night on the upper stair beside a dark lamp. Out in the fog a ship's horn sounds once, and then not again.","물이 둑길을 덮고 동굴을 가득 채웁니다. 불 꺼진 등 옆, 위쪽 계단에서 밤을 지새웁니다. 안개 속에서 뱃고동이 한 번 울리고, 다시는 울리지 않습니다.",水が堤道を覆い、洞窟を満たす。消えた灯のそば、上の階段で夜を明かす。霧の向こうで船の汽笛が一度鳴り、二度とは鳴らなかった。,海水漫过堤道，灌满了洞穴。你在熄灭的灯旁、高处的楼梯上熬过这一夜。雾中传来一声船的汽笛，此后再没有响起。,海水漫過堤道，灌滿了洞穴。你在熄滅的燈旁、高處的樓梯上熬過這一夜。霧中傳來一聲船的汽笛，此後再沒有響起。
+n.end_tide.title,node end_tide: title,Ending: High Tide,결말: 만조,結末：満潮,结局：满潮,結局：滿潮
+n.hall.text,node hall: body,"A round room that smells of salt and cold brass. A logbook lies open on the desk, a stair winds up to the lamp room, and a hatch leads down to the sea cave. Oil in your lamp: {{stat.oil}}. Tide mark: {{stat.tide}} of 4.","소금과 차가운 황동 냄새가 나는 둥근 방입니다. 책상 위에는 일지가 펼쳐져 있고, 계단은 등실로 감겨 올라가며, 바닥의 뚜껑문은 해식 동굴로 이어집니다. 등잔 기름: {{stat.oil}}. 물때 눈금: 4 중 {{stat.tide}}.",潮と冷えた真鍮の匂いがする円い部屋。机の上には日誌が開かれ、階段は灯室へと巻き上がり、床の揚げ戸は海の洞窟へ続いている。ランプの油：{{stat.oil}}。潮位の目盛り：4のうち{{stat.tide}}。,一间圆形的屋子，满是盐和冷黄铜的气味。桌上摊着一本日志，楼梯盘旋通向灯室，地上的活板门通往海蚀洞。灯里的油：{{stat.oil}}。潮位刻度：{{stat.tide}}，共 4 道。,一間圓形的屋子，滿是鹽和冷黃銅的氣味。桌上攤著一本日誌，樓梯盤旋通向燈室，地上的活板門通往海蝕洞。燈裡的油：{{stat.oil}}。潮位刻度：{{stat.tide}}，共 4 道。
+n.hall.title,node hall: title,The Hall,현관 홀,広間,大厅,大廳
+n.ignite.text,node ignite: body,"The key turns. The lever is free under your hand, and the clockwork waits for oil or for the word that wakes it.","열쇠가 돌아갑니다. 레버가 손 아래에서 풀리고, 태엽 장치는 기름을, 혹은 자신을 깨울 암호를 기다립니다.",鍵が回る。レバーは手の下で自由になり、ぜんまい仕掛けは油を、あるいは目覚めの合言葉を待っている。,钥匙转动了。点火杆在你手下松开，发条机构等待着灯油，或者那句唤醒它的口令。,鑰匙轉動了。點火桿在你手下鬆開，發條機構等待著燈油，或者那句喚醒它的口令。
+n.ignite.title,node ignite: title,The Ignition Lever,점화 레버,点火レバー,点火杆,點火桿
+n.ione.text,node ione: body,"The logbook warned you: the Tide Bell borrows voices. You walk past the sweet sound and find Ione behind it, leg pinned under a fallen beam, very much alive. ""Took you long enough, {{user}},"" she says.","일지의 경고대로였습니다. 밀물 종은 목소리를 빌립니다. 달콤한 소리를 지나치자 그 뒤에서 쓰러진 들보에 다리가 깔린 이오네가 보입니다. 분명히 살아 있습니다. ""오래 걸렸구나, {{user}}."" 그녀가 말합니다.",日誌の警告どおりだった。潮の鐘は声を借りる。甘い音を通り過ぎると、その奥に、倒れた梁に脚を挟まれたイオネがいた。確かに生きている。「遅かったじゃないか、{{user}}」と彼女は言う。,日志的警告没有错：潮钟会借用人的声音。你走过那甜美的钟声，在它背后找到了伊奥涅。她的腿被倒下的横梁压住，但确实还活着。“你可算来了，{{user}}。”她说。,日誌的警告沒有錯：潮鐘會借用人的聲音。你走過那甜美的鐘聲，在它背後找到了伊奧涅。她的腿被倒下的橫樑壓住，但確實還活著。「你可算來了，{{user}}。」她說。
+n.ione.title,node ione: title,Behind the Bell,종 뒤편,鐘の向こう,钟的背后,鐘的背後
+n.key.text,node key: body,"Wedged above the waterline is a tin box with the keeper's mark. Inside, wrapped in oilcloth, lies a small brass key.",수면 위 바위틈에 등대지기의 표식이 찍힌 양철 상자가 끼어 있습니다. 안에는 기름천에 싸인 작은 황동 열쇠가 들어 있습니다.,水際の上の岩の隙間に、灯台守の印が入ったブリキの箱が挟まっている。中には油布に包まれた小さな真鍮の鍵がある。,水线之上的石缝里卡着一只印有守塔人标记的铁皮盒。里面用油布包着一把小小的黄铜钥匙。,水線之上的石縫裡卡著一只印有守塔人標記的鐵皮盒。裡面用油布包著一把小小的黃銅鑰匙。
+n.key.title,node key: title,The Tin Box,양철 상자,ブリキの箱,铁皮盒,鐵皮盒
+n.lamp.text,node lamp: body,The great lens hangs dark above a clockwork you cannot turn by hand. A brass lock plate guards the ignition lever. A tide table is pinned beside the window.,거대한 렌즈가 손으로는 돌릴 수 없는 태엽 장치 위에 어둡게 매달려 있습니다. 점화 레버는 황동 자물쇠판이 지키고 있습니다. 창가에는 조석표가 꽂혀 있습니다.,巨大なレンズが、手では回せないぜんまい仕掛けの上で暗く吊られている。点火レバーは真鍮の錠板に守られている。窓のそばには潮汐表が留めてある。,巨大的透镜暗沉沉地悬在一套徒手转不动的发条机构上方。点火杆被一块黄铜锁板锁着。窗边钉着一张潮汐表。,巨大的透鏡暗沉沉地懸在一套徒手轉不動的發條機構上方。點火桿被一塊黃銅鎖板鎖著。窗邊釘著一張潮汐表。
+n.lamp.title,node lamp: title,The Lamp Room,등실,灯室,灯室,燈室
+n.locked.text,node locked: body,"The plate is cold and will not move. Something small and brass belongs here, and it is not in your hand.","자물쇠판은 차갑고 꿈쩍도 하지 않습니다. 작고 황동으로 된 무언가가 여기 들어가야 하는데, 그것은 지금 손에 없습니다.",錠板は冷たく、びくともしない。小さな真鍮の何かがここに収まるはずだが、それはいま手の中にない。,锁板冰冷，纹丝不动。这里应该插入某个小小的黄铜物件，而它并不在你手里。,鎖板冰冷，紋絲不動。這裡應該插入某個小小的黃銅物件，而它並不在你手裡。
+n.locked.title,node locked: title,The Lock Plate,자물쇠판,錠板,锁板,鎖板
+n.shore.text,node shore: body,"The supply boat leaves you on the causeway at dusk, {{user}}. Above you the Abyss Lighthouse stands unlit for the first time in forty years, and Ione, who taught you everything, does not answer the bell.","해 질 녘, 보급선이 {{user}} 님을 둑길에 내려놓고 떠납니다. 머리 위의 심연의 등대는 사십 년 만에 처음으로 불이 꺼져 있고, 모든 것을 가르쳐 준 이오네는 종을 울려도 대답이 없습니다.",夕暮れ、補給船は{{user}}を堤道に降ろして去っていく。頭上の深淵の灯台は四十年ぶりに灯が消えていて、すべてを教えてくれたイオネは、鐘を鳴らしても応えない。,黄昏时分，补给船把{{user}}放在堤道上便离开了。头顶的深渊灯塔四十年来第一次没有亮灯，而教会你一切的伊奥涅，听到钟声也没有回应。,黃昏時分，補給船把{{user}}放在堤道上便離開了。頭頂的深淵燈塔四十年來第一次沒有亮燈，而教會你一切的伊奧涅，聽到鐘聲也沒有回應。
+n.shore.title,node shore: title,The Causeway,둑길,堤道,堤道,堤道
+n.wreck.text,node wreck: body,"You wake on black shingle among the ribs of your ship, {{user}}. No lamp, no crew. The only shape on the horizon is the Abyss Lighthouse, and its light is out.","{{user}} 님은 부서진 배의 늑골 사이, 검은 자갈밭에서 눈을 뜹니다. 등잔도 선원도 없습니다. 수평선에 보이는 것은 심연의 등대뿐이고, 그 불은 꺼져 있습니다.",{{user}}は、砕けた船の肋材のあいだ、黒い砂利の浜で目を覚ます。ランプも仲間もない。水平線に見えるのは深淵の灯台だけで、その灯は消えている。,{{user}}在黑色的砾石滩上醒来，四周是船的残骸。没有灯，也没有船员。海平线上只有深渊灯塔的轮廓，而它的灯是灭的。,{{user}}在黑色的礫石灘上醒來，四周是船的殘骸。沒有燈，也沒有船員。海平線上只有深淵燈塔的輪廓，而它的燈是滅的。
+n.wreck.title,node wreck: title,The Wreck,난파선,難破船,沉船,沉船
+rule.light,rule rule_light (gate): ledger text,No one goes below the Abyss Lighthouse without oil in the lamp.,등잔에 기름이 없으면 누구도 심연의 등대 아래로 내려갈 수 없다.,ランプに油がなければ、誰も深淵の灯台の下へは降りられない。,灯里没有油，谁也不能下到深渊灯塔的底层。,燈裡沒有油，誰也不能下到深淵燈塔的底層。
+rule.tide,rule rule_tide (redirect): ledger text,"When the tide reaches the fourth mark, the night is over.",밀물이 네 번째 눈금에 닿으면 밤은 끝난다.,潮が四つ目の目盛りに届けば、夜は終わる。,潮水涨到第四道刻度，这一夜便结束了。,潮水漲到第四道刻度，這一夜便結束了。
+start.apprentice,start apprentice: name,The keeper's apprentice (full lamp),등대지기의 견습생 (등잔 가득),灯台守の見習い（ランプ満タン）,守塔人的学徒（满灯油）,守塔人的學徒（滿燈油）
+start.survivor,start survivor: name,The shipwreck survivor (no lamp),난파선의 생존자 (등잔 없음),難破船の生存者（ランプなし）,海难幸存者（没有灯）,海難倖存者（沒有燈）
+stat.insight,stat insight: name,Insight,통찰,洞察,洞察,洞察
+stat.oil,stat oil: name,Lamp oil,등잔 기름,ランプの油,灯油,燈油
+stat.tide,stat tide: name,Tide mark,물때 눈금,潮位の目盛り,潮位刻度,潮位刻度

@@ -1,0 +1,27 @@
+[package]
+name = "caprica_validator"
+description = "Open-format safety validator for Caprica story packages (.caprica.json) and localization sheets (.csv)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "../../README.md"
+keywords = ["interactive-fiction", "validator", "localization", "caprica"]
+categories = ["command-line-utilities", "game-development"]
+
+[lib]
+name = "caprica_validator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "caprica-validate"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
